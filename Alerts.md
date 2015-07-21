@@ -21,6 +21,15 @@ bool Acknowledge(int[] alertObjectIds, string note)
 
 To acknowledge alerts, pass the AlertObjectID values and a note to `Orion.AlertActive.Acknowledge`. It will return success or failure as a boolean.
 
+### Verb: AppendNote
+
+```csharp
+bool AppendNote(int[] alertObjectIds, string note)
+```
+
+To append a note without acknowledging the alert, pass the AlertObjectID values and a note to `Orion.AlertActive.AppendNote`. It will return success or failure as a boolean.
+
+
 ### Verb: Unacknowledge
 
 To clear the acknowledgement of alerts, pass their AlertObjectID values to `Orion.AlertActive.Unacknowledge`. The alerts will no longer be acknowledged. It will return success or failure as a boolean.
