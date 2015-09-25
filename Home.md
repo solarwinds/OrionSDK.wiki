@@ -7,3 +7,5 @@ Topics:
 * [[Creating custom properties]]
 
 [[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
+
+[[More information about the SWIS query language and important entity types|https://thwack.solarwinds.com/docs/DOC-186990]]
