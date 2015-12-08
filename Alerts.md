@@ -98,19 +98,3 @@ Each instance of `Orion.AlertConfigurations` represents one alert definition. No
     * 2 - Critical
     * 3 - Serious
     * 4 - Notice
-
-### Verb: Export
-
-```csharp
-string Export(int alertId)
-```
-
-You can export an alert definition using the `Orion.AlertConfigurations.Export` verb. Pass the AlertID as the only argument. The return value will be an XML representation of the alert definition, including the trigger and reset conditions and action definitions.
-
-### Verb: Import
-
-```csharp
-AlertImportResult Import(string alertXml)
-```
-
-To import an alert definition, invoke the `Orion.AlertConfigurations.Import` verb. Pass the alert definition XML as a string. The return value is an object with three properties: AlertId (the ID of the newly imported alert), MigrationMessage (the text "Alert imported successfully" or an error message), and Name (the name of the alert).
