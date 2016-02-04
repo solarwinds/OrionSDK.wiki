@@ -11,6 +11,8 @@ Topics:
   * [[NPM Universal Device Pollers]]
 * Netflow Traffic Analyzer
   * [[NTA 4.0 Entity Model]]
+* Network Configuration Manager
+  * [[NCM Config Transfer]]
 
 [[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
 
