@@ -6,29 +6,31 @@ Network Configuration Manager 7.4 (released in 2015) introduced a new API for ma
 
 ### Verb: DownloadConfig
 
-Download configs for multiple devices and store them in NCM database
+Download configs for multiple devices and store them in NCM database.
 
 ```csharp
 Guid[] DownloadConfig(Guid[] nodeId, string configType)
 ```
 
-* nodeId – list of NCM node Ids to download configs from
-* ConfigType – Config Type to download
-* Return value- list of unique transfer ticket Ids per each node for requested operation
+* `nodeId` - list of NCM node Ids to download configs from
+* `ConfigType` - Config Type to download
+
+Returns a list of TransferID values, one per specified node. Query `NCM.TransferResults` with these TransferID values to track the status of the operations.
 
 ### Verb: UploadConfig
 
-Upload config changes for multiple devices
+Upload config changes for multiple devices.
 
 ```csharp
 Guid[] UploadConfig(Guid[] nodeId, string configType, string ConfigText, bool RebootDevice)
 ```
 
-* nodeId – list of NCM node Ids to upload config changes to
-* ConfigType – Config Type to upload
-* ConfigText -- config text to upload
-* RebootDevice - flag indicating in reboot device should be performed after upload
-* Return value- list of unique transfer ticket Ids per each node for requested operation
+* `nodeId` - list of NCM node Ids to upload config changes to
+* `ConfigType` - Config Type to upload
+* `ConfigText` - config text to upload
+* `RebootDevice` - `true` to reboot the device after uploading the new config
+
+Returns a list of TransferID values, one per specified node. Query `NCM.TransferResults` with these TransferID values to track the status of the operations.
 
 ### Verb: ExecuteScript
 
@@ -38,42 +40,38 @@ Execute script on multiple devices
 Guid[] ExecuteScript(Guid[] nodeId, string script)
 ```
 
-* nodeId – list of NCM node Ids to to exeucte script on
-* script – CLI script to execute
-* Return value- list of unique transfer ticket Ids per each node for requested operation
+Run a script (specified as a string in the `script` parameter) on each of the nodes (specified by NCM NodeID GUID in the `nodeId` parameter). Returns a list of TransferID values, one per specified node. Query `NCM.TransferResults` with these TransferID values to track the status of the operations.
 
 ### Verb: ClearTransfers
-
-Clear transfer execution results from NCM_TransferResults table
 
 ```csharp
 void ClearTransfers(Guid[] TransferTickets)
 ```
 
-* TransferTickets - Ids of transfer tickets to cleanup
+Remove the history record from `NCM.TransferResults` for the transfers with the TransferID values specified in `TransferTickets`. No return value.
 
-### Verb: CancellTransfers
-
-Cancel any ongoing or queued transfers
+### Verb: CancelTransfers
 
 ```csharp
-void CancellTransfers(Guid[] TransferTickets)
+void CancelTransfers(Guid[] TransferTickets)
 ```
 
-* TransferTickets - Ids of transfer tickets to cancel
+Cancel any ongoing or queued transfers with the TransferID values specified in `TransferTickets`. No return value.
 
 ## NCM.TransferResults
 
-* `TransferID` – unique ID of transfer ticket returned to client by one of transfer verbs
-* `NodeId` – NCM Node Id  from NCM.NodeProperties entity
-* `Action` – enum type of transfer:  Download =1, Upload = 2, Execute Script =3 
-* `RequestedConfigType` - originally requested type of config to perform transfer. Value is NULL for execute script action 
-* `RequestedScript` – Original script requested to execute on device. Value is NULL for download config action 
-* `RequestedReboot` – flag indicating if reboot was requested. Value is populated only for upload config action
-* `ConfigID` – ID of newly downloaded by this transfer config in Cirrus.ConfigArchive table. Value if populated only for Config Download action
-* `TransferProtocol` – textual description of protocols combination used to perform transfer (for example Telnet – TFTP)
-* `Status` – enum status of transfer:  Queued = 1 – means transfer is waiting for execution in queue, Transferring = 2 – means transfer is executing right now, Complete = 3, Error = 4
-* `ErrorMessage` – transfer error message. Value is populating only in case Status is equal to Error
-* `DeviceOutput` – store script execution results. Value is empty for download config action
-* `DateTime` – time when transfer was requested
-* `UserName` -  name of user who requested transfer
+Query `NCM.TransferResults` to see the status of queued and completed config transfer operations.
+
+* `TransferID` - unique ID of transfer ticket returned to client by one of transfer verbs
+* `NodeId` - NCM Node Id from `NCM.NodeProperties` entity
+* `Action` - enum type of transfer: Download = 1, Upload = 2, Execute Script = 3 
+* `RequestedConfigType` - originally requested type of config to perform transfer. Value is `NULL` for execute script action 
+* `RequestedScript` - Original script requested to execute on device. Value is NULL for download config action 
+* `RequestedReboot` - flag indicating if reboot was requested. Value is populated only for upload config action
+* `ConfigID` - ID of newly downloaded by this transfer config in `Cirrus.ConfigArchive` table. Value if populated only for Config Download action
+* `TransferProtocol` - textual description of protocols combination used to perform transfer (for example Telnet - TFTP)
+* `Status` - enum status of transfer: Queued = 1 - means transfer is waiting for execution in queue, Transferring = 2 - means transfer is executing right now, Complete = 3, Error = 4
+* `ErrorMessage` - transfer error message. Value is populating only in case Status is equal to Error
+* `DeviceOutput` - store script execution results. Value is empty for download config action
+* `DateTime` - time when transfer was requested
+* `UserName` - name of user who requested transfer
