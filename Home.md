@@ -1,6 +1,7 @@
 Topics:
 
 * [[About SWIS]]
+* [[SWQL Functions]]
 * [[REST]] - Request and response formats
 * [[PowerShell]] - How to access SWIS from Windows PowerShell
   * [[PowerOrion - A Module for PowerShell]]
