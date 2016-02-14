@@ -11,7 +11,7 @@ After installing `SwisPowerShell.dll`, use the following steps to run a query fr
 3.	Run the command, `$swis = Connect-Swis`, and then provide your Orion credentials.
 4.	Run the command, `Get-SwisData $swis 'SELECT NodeID, Caption FROM Orion.Nodes'`. SWIS returns the results in PowerShell.
 
-In PowerShell terms, the results from Step 4 are returned as a set of objects with two properties: `NodeID` and `Caption`. So you can manipulate them using the standard PowerShell syntax and commands. For example, use `Get-SwisData $swis 'SELECT NodeID, Caption FROM Orion.Nodes' | Export-Csv nodes.csv` to create a CSV file from the query results.
+In PowerShell terms, the results from Step 4 are returned as a set of objects with two properties: `NodeID` and `Caption` so you can manipulate them using the standard PowerShell syntax and commands. For example, use `Get-SwisData $swis 'SELECT NodeID, Caption FROM Orion.Nodes' | Export-Csv nodes.csv` to create a CSV file from the query results.
 
 ## Cmdlets Provided by SwisSnapin
 
@@ -47,7 +47,7 @@ Takes three arguments:
 This returns a set of PowerShell objects representing the query results. The Parameters argument can be used to supply the values of query parameters. For example:
 
 ```powershell
-Get-SwisData $swis 'SELECT NodeID, Caption FROM Orion.Nodes WHERE Vendor=@v' @{v='Cisco'}
+Get-SwisData $swis 'SELECT NodeID, Caption FROM Orion.Nodes WHERE Vendor= @v' @{ v = 'Cisco' }
 ```
 
 When building a PowerShell script that runs SWIS queries, it can be helpful to supply the values of filters and other things using query parameters, as this avoids the need to deal with encoding embedded quote characters and other syntactical issues. 
@@ -66,7 +66,7 @@ For example:
 ```powershell
 $now=[DateTime]::UtcNow
 $later=$now.AddDays(1)
-Invoke-SwisVerb $swis Orion.Nodes Unmanage @("N:1",$now,$later,"false")
+Invoke-SwisVerb $swis Orion.Nodes Unmanage @("N:1", $now, $later, "false")
 ```
 
 Returns an XmlElement object representing the complete response from the verb.
@@ -78,10 +78,10 @@ Invokes the Create operation from the CRUD Operations interface and takes three 
 * EntityType (mandatory)
 * Properties (mandatory)
 
-EntityType indicates the entity type to be created. The Properties argument accepts a hash table object containing property/value pairs with which to initialize the new entity’s properties. This returns a URI string for an entity that has been newly created and can be used as the Uri argument of the other CRUD operations. For example:
+EntityType indicates the entity type to be created. The Properties argument accepts a hash table object containing property/value pairs with which to initialize the new entity’s properties. This returns a URI string for an entity that has been newly created and can be used as the URI argument of the other CRUD operations. For example:
 
 ```powershell
-New-SwisObject $swis –EntityType 'Orion.Pollers' -Properties @{PollerType='N.Details.SNMP.Generic';NetObject='N:1';NetObjectType='N';NetObjectID=1}
+New-SwisObject $swis –EntityType 'Orion.Pollers' -Properties @{ PollerType = 'N.Details.SNMP.Generic'; NetObject = 'N:1'; NetObjectType = 'N'; NetObjectID = 1 }
 ```
 
 ### Get-SwisObject
@@ -110,7 +110,7 @@ Invokes the Update operation of the CRUD Operations interface and takes three ar
 Uri identifies the entity you are about to change. The Properties argument accepts a hash table object containing property/value pairs to set in the entity. For example:
 
 ```powershell
-Set-SwisObject $swis –Uri 'swis://localhost/Orion/Orion.Nodes/NodeID=1' -Properties @{Caption='New Name'}
+Set-SwisObject $swis –Uri 'swis://localhost/Orion/Orion.Nodes/NodeID=1' -Properties @{ Caption = 'New Name' }
 ```
 
 To set properties to the same values on multiple objects at the same time, omit the Uri argument and instead, pass the Uri for each entity you want to modify through the PowerShell pipeline. These Uri values can come from a Get-SwisData query or just a list of strings:
@@ -121,7 +121,7 @@ $uris = @('swis://localhost/Orion/Orion.Nodes/NodeID=3', 'swis://localhost/Orion
 $uris | Set-SwisObject $swis -Properties @{PollInterval=300}
 
 # Example passing Uris from a query
-Get-SwisData $swis 'SELECT Uri FROM Orion.Nodes WHERE PollInterval=300' | Set-SwisObject $swis –Properties @{PollInterval=120}
+Get-SwisData $swis 'SELECT Uri FROM Orion.Nodes WHERE PollInterval=300' | Set-SwisObject $swis –Properties @{ PollInterval = 120 }
 ```
 
 ### Remove-SwisObject
