@@ -37,7 +37,7 @@ To clear the acknowledgement of alerts, pass their AlertObjectID values to `Orio
 
 ## Orion.AlertObjects
 
-Instances of `Orion.AlertObjects` exist to hold additional details about objects that have triggered alerts. The recommended way to access this entity is to query `Orion.AlertActive` and join to `Orion.AlertObjects`. Notable properties:
+Instances of `Orion.AlertObjects` exist to hold additional details about objects that have ever triggered alerts. There will be one instance of `Orion.AlertObjects` for each pair of (alert configuration, object) that has triggered. These instances don't go away when that pair resets. The recommended way to access this entity is to query `Orion.AlertActive` and join to `Orion.AlertObjects`. Notable properties:
 
 * `AlertID` - foreign key to `Orion.AlertConfigurations`
 * `AlertObjectID` - primary key for this instance
