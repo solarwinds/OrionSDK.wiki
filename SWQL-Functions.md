@@ -5,6 +5,7 @@ SolarWinds Query Language supports a number of built-in functions that can be us
 ## General Functions
 
 * `IsNull(a, b)` - Returns `a` unless it is `NULL`, else returns `b`.
+* `Case when c then a else b end` - Returns `a` if `c` is true else returns `b`.
 
 ## Numeric Functions
 
