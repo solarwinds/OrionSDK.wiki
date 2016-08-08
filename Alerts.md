@@ -9,9 +9,11 @@ Each instance of `Orion.AlertActive` represents one active alert. One alert conf
 
 * `AlertActiveID` - Primary key for this instance of an active alert.
 * `AlertObjectID` - Foreign key to `Orion.AlertObjects`, which has more details about the object that triggered the alert.
-* `Acknowledged`, `AcknowledgedBy`, `AcknowledgedNote`, `AcknowledgedDateTime` - Details about the acknowledgement of this alert.
+* `Acknowledged`, `AcknowledgedBy`, `AcknowledgedDateTime` - Details about the acknowledgement of this alert.
 
 For additional details about the object that triggered the alert, join to `Orion.AlertObjects` on `AlertObjectID` or use the `AlertObjects` navigation property on `Orion.AlertActive`.
+
+(The `AcknowledgedNote` is not currently used.)
 
 ### Verb: Acknowledge
 
