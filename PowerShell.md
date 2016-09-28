@@ -33,7 +33,7 @@ This returns a SWIS connection object. For example:
 
 ```powershell
 $creds = Get-Credential  # display a window asking for credentials
-$swis = Connect-Swis –Credential $creds –Hostname localhost  # create a SWIS connection object
+$swis = Connect-Swis -Credential $creds -Hostname localhost  # create a SWIS connection object
 ```
 
 #### Connecting to Virtualization Manager
@@ -94,7 +94,7 @@ Invokes the Create operation from the CRUD Operations interface and takes three 
 EntityType indicates the entity type to be created. The Properties argument accepts a hash table object containing property/value pairs with which to initialize the new entity’s properties. This returns a URI string for an entity that has been newly created and can be used as the URI argument of the other CRUD operations. For example:
 
 ```powershell
-New-SwisObject $swis –EntityType 'Orion.Pollers' -Properties @{ PollerType = 'N.Details.SNMP.Generic'; NetObject = 'N:1'; NetObjectType = 'N'; NetObjectID = 1 }
+New-SwisObject $swis -EntityType 'Orion.Pollers' -Properties @{ PollerType = 'N.Details.SNMP.Generic'; NetObject = 'N:1'; NetObjectType = 'N'; NetObjectID = 1 }
 ```
 
 ### Get-SwisObject
@@ -107,7 +107,7 @@ Invokes the Read operation from the CRUD Operations interface and takes two argu
 Uri identifies the entity of which you want to read the properties. This returns a hash table object containing property/value pairs corresponding to the current state of the entity property values. For example:
 
 ```powershell
-Get-SwisObject $swis –Uri 'swis://localhost/Orion/Orion.Nodes/NodeID=1/CustomProperties'
+Get-SwisObject $swis -Uri 'swis://localhost/Orion/Orion.Nodes/NodeID=1/CustomProperties'
 ```
 
 Note: The Read operation provides an alternative to the query operation.
@@ -123,7 +123,7 @@ Invokes the Update operation of the CRUD Operations interface and takes three ar
 Uri identifies the entity you are about to change. The Properties argument accepts a hash table object containing property/value pairs to set in the entity. For example:
 
 ```powershell
-Set-SwisObject $swis –Uri 'swis://localhost/Orion/Orion.Nodes/NodeID=1' -Properties @{ Caption = 'New Name' }
+Set-SwisObject $swis -Uri 'swis://localhost/Orion/Orion.Nodes/NodeID=1' -Properties @{ Caption = 'New Name' }
 ```
 
 To set properties to the same values on multiple objects at the same time, omit the Uri argument and instead, pass the Uri for each entity you want to modify through the PowerShell pipeline. These Uri values can come from a Get-SwisData query or just a list of strings:
@@ -134,7 +134,7 @@ $uris = @('swis://localhost/Orion/Orion.Nodes/NodeID=3', 'swis://localhost/Orion
 $uris | Set-SwisObject $swis -Properties @{PollInterval=300}
 
 # Example passing Uris from a query
-Get-SwisData $swis 'SELECT Uri FROM Orion.Nodes WHERE PollInterval=300' | Set-SwisObject $swis –Properties @{ PollInterval = 120 }
+Get-SwisData $swis 'SELECT Uri FROM Orion.Nodes WHERE PollInterval=300' | Set-SwisObject $swis -Properties @{ PollInterval = 120 }
 ```
 
 ### Remove-SwisObject
@@ -147,7 +147,7 @@ Invokes the Delete operation of the CRUD Operations interface and takes two argu
 Uri identifies an entity to remove. For example:
 
 ```powershell
-Remove-SwisObject $swis –Uri 'swis://localhost/Orion/Orion.Pollers/PollerID=1'
+Remove-SwisObject $swis -Uri 'swis://localhost/Orion/Orion.Pollers/PollerID=1'
 ```
 
 Remove-SwisObject also supports deleting multiple objects in one operation by omitting the Uri argument and passing the Uri values through the PowerShell pipeline. See Set-SwisObject for some examples of how to do this.
