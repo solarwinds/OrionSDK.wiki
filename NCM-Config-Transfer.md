@@ -70,7 +70,7 @@ Query `NCM.TransferResults` to see the status of queued and completed config tra
 * `RequestedReboot` - flag indicating if reboot was requested. Value is populated only for upload config action
 * `ConfigID` - ID of newly downloaded by this transfer config in `Cirrus.ConfigArchive` table. Value if populated only for Config Download action
 * `TransferProtocol` - textual description of protocols combination used to perform transfer (for example Telnet - TFTP)
-* `Status` - enum status of transfer: Queued = 1 - means transfer is waiting for execution in queue, Transferring = 2 - means transfer is executing right now, Complete = 3, Error = 4
+* `Status` - enum status of transfer: Queued = 0 - means transfer is waiting for execution in queue, Transferring = 1 - means transfer is executing right now, Complete = 2, Error = 3
 * `ErrorMessage` - transfer error message. Value is populating only in case Status is equal to Error
 * `DeviceOutput` - store script execution results. Value is empty for download config action
 * `DateTime` - time when transfer was requested
