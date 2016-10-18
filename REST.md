@@ -57,6 +57,17 @@ Content-Length: 130
 {"query":"SELECT Uri FROM Orion.Pollers WHERE PollerID=@p ORDER BY PollerID WITH ROWS 1 TO 3 WITH TOTALROWS","parameters":{"p":9}}
 ```
 
+Request body reformatted for easier reading:
+
+```json
+{
+  "query": "SELECT Uri FROM Orion.Pollers WHERE PollerID=@p ORDER BY PollerID WITH ROWS 1 TO 3 WITH TOTALROWS",
+  "parameters": {
+    "p": 9
+  }
+}
+```
+
 ###Query with Parameters Response
 
 ```
@@ -67,6 +78,19 @@ Server: Microsoft-HTTPAPI/2.0
 Date: Tue, 07 Aug 2012 17:36:27 GMT
 
 {"totalRows":1,"results":[{"Uri":"swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=9"}]}
+```
+
+####Example query request with a multi-valued parameter
+
+To send a multi-valued parameter for use with a `WHERE x IN (...)`-style query, encode the value as a JSON array, like this:
+
+```json
+{
+  "query": "SELECT NodeID, Caption FROM Orion.Nodes WHERE NodeID IN @ids",
+  "parameters": {
+  	"ids": [2,4,6]
+  }
+}
 ```
 
 ### Invoke Request
