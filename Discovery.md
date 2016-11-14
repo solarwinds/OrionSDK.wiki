@@ -20,9 +20,21 @@ $CorePluginConfigurationContext = ([xml]"
 <CorePluginConfigurationContext xmlns='http://schemas.solarwinds.com/2012/Orion/Core' xmlns:i='http://www.w3.org/2001/XMLSchema-instance'>
     <BulkList>
         <IpAddress>
-            <Address>$ip</Address>
+            <Address>10.199.2.5</Address>
         </IpAddress>
     </BulkList>
+    <IpRanges>
+        <IpAddressRange>
+            <StartAddress>10.199.3.10</StartAddress>
+            <EndAddress>10.199.3.15</EndAddress>
+        </IpAddressRange>
+    </IpRanges>
+    <Subnets>
+        <AddressSubnet>
+            <SubnetIP>10.199.5.0</SubnetIP>
+            <SubnetMask>255.255.255.0</SubnetMask>
+        </AddressSubnet>
+    </Subnets>
     <Credentials>
         <SharedCredentialInfo>
             <CredentialID>$credentialid</CredentialID>
@@ -37,7 +49,13 @@ $CorePluginConfigurationContext = ([xml]"
 $CorePluginConfiguration = Invoke-SwisVerb $swis Orion.Discovery CreateCorePluginConfiguration @($CorePluginConfigurationContext)
 ```
 
+There are three ways to specify what IP addresses to discover: individual IP addresses (`<BulkList>`), ranges of IP addresses (`<IpRanges>`), and subnets (`<Subnets>`). Each of these is optional, though you need to include at least one of them or there will be nothing to discover.
+
 The `<BulkList>` element can contain multiple `<IpAddress>` elements, though each one of those can only have one `<Address>` element.
+
+The `<IpRanges>` element can contain multiple `<IpAddressRange>` elements. A range can span subnets.
+
+The `<Subnets>` element can contain multiple `<AddressSubnet>` elements. The size of the subnet is specified using subnet mask syntax, not CIDR. So a /24 (class C) subnet would be 255.255.255.0, a /16 (class B) subnet would be 255.255.0.0, and so on. Scanning a /8 (class A) subnet is not recommended for performance reasons.
 
 The `<Credentials>` element can contain multiple `<SharedCredentialInfo>` elements. Each one must have a `<CredentialID>` value. The credential IDs are integers that can be found by querying the `Orion.Credential` entity. Currently there is no API for adding, changing, or removing credentials - to be used in discovery they must first be entered in the UI manually. The `<Order>` element in a `<SharedCredentialInfo>` indicates the order that credentials will be tested against each discovered node, in ascending order. The `<Order>` values do not need to be consecutive, but there must be no duplicates.
 
