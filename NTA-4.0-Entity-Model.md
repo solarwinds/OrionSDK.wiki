@@ -62,3 +62,19 @@ WHERE f.TimeStamp > '2014-01-01 00:00:00' AND f.TimeStamp <= '2014-01-01 01:00:0
 GROUP BY f.SourceIP, f.DestinationIP
 ORDER BY SUM(f.Bytes) DESC
 ```
+
+# Relative dates
+
+The examples above use literal strings for expressing dates and times. If you prefer to use relative dates in your query (like "now" and "seven days ago"), you can do that by starting with `GETUTCDATE()` and adding or subtracting days. So to query over the last 7 days, do this:
+
+```sql
+SELECT ...
+FROM Orion.Netflow.Flows f
+WHERE f.TimeStamp > GETUTCDATE() - 7 AND f.TimeStamp < GETUTCDATE()
+GROUP BY ...
+ORDER BY ...
+```
+
+To add or subtract hours, use fractional days. So "one hour ago" would be expressed as `GETUTCDATE() - 1/24`.
+
+Important note: the [[SWQL Functions]] for doing date math (like `ADDDAY`, `ADDHOUR`, etc.) do work with flow data, but they aren't optimized. This means a several-orders-of-magnitude difference. Stick with + and - for doing date math when querying flow data.
