@@ -37,6 +37,14 @@ To append a note without acknowledging the alert, pass the AlertObjectID values 
 To clear the acknowledgement of alerts, pass their AlertObjectID values to `Orion.AlertActive.Unacknowledge`. The alerts will no longer be acknowledged. It will return success or failure as a boolean.
 
 
+### Verb: ClearAlert
+
+```csharp
+bool ClearAlert(int[] alertObjectIds)
+```
+
+To clear an active alert manually, pass the AlertObjectID values to `Orion.AlertActive.ClearAlert`. It will return success or failure as a boolean. This will clear the alerts without running the normal Reset actions and without regards to the state of the trigger condition for that alert. If the condition that triggered the alert still holds, the alert will be triggered again the next time the condition is evaluated.
+
 ## Orion.AlertObjects
 
 Instances of `Orion.AlertObjects` exist to hold additional details about objects that have ever triggered alerts. There will be one instance of `Orion.AlertObjects` for each pair of (alert configuration, object) that has triggered. These instances don't go away when that pair resets. The recommended way to access this entity is to query `Orion.AlertActive` and join to `Orion.AlertObjects`. Notable properties:
