@@ -2,7 +2,7 @@
 
 SolarWinds Network Performance Monitor (NPM) has a feature called Universal Device Pollers (UnDP) for polling arbitrary SNMP values, counters, and tables from network devices and anything else that supports SNMP. These are also called "custom pollers".
 
-There are two main pieces to managing custom pollers: defining the custom poller, which includes selecting the SNMP OIP and making some choices about how it will be queried, processed, and displayed; and assigning the custom poller to the nodes you want that data collected from.
+There are two main pieces to managing custom pollers: defining the custom poller, which includes selecting the SNMP OID and making some choices about how it will be queried, processed, and displayed; and assigning the custom poller to the nodes you want that data collected from.
 
 ## Creating custom pollers
 
