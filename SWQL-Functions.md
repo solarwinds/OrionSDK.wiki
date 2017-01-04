@@ -46,6 +46,7 @@ SolarWinds Query Language supports a number of built-in functions that can be us
 * `ToLocal(d)` - Converts `d` to local time on the Orion server.
 * `ToUtc` - Converts `d` to UTC time.
 * `Week(d)` - Returns the week number of `d`.
+* `WeekDay(d)` - Returns the day of the week of `d` as a number, with Sunday = 0, Monday = 1, ..., Saturday = 6. _Available in Orion Platform 2016.1 and later._
 * `WeekDiff(a, b)` - Returns the number of weeks (rounded to the nearest integer) that `b` is later than `a`.
 * `Year(d)` - Returns the year of `d`.
 * `YearDiff(a, b)` - Returns the number of years (rounded to the nearest integer) that `b` is later than `a`.
