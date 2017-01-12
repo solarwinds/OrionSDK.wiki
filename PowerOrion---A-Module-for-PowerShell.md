@@ -13,6 +13,8 @@ New-OrionNode -SwisConnection $swis -IPAddress 10.160.5.10
 
 ## Installing the Module
 
+You can get the PowerOrion files by cloning the SDK repo (`git clone https://github.com/solarwinds/OrionSDK.git`). PowerOrion will be in the `Samples\PowerShell\PowerOrion` directory. Or you can just grab [PowerOrion.psd1](https://raw.githubusercontent.com/solarwinds/OrionSDK/master/Samples/PowerShell/PowerOrion/PowerOrion.psd1) and [PowerOrion.psm1](https://raw.githubusercontent.com/solarwinds/OrionSDK/master/Samples/PowerShell/PowerOrion/PowerOrion.psm1) directly from GitHub.
+
 The simplest way to install the module is to create a "PowerOrion" directory in either one of these module folders, one for the system and one for the current user.
 
 System:        
