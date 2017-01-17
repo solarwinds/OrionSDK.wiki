@@ -108,3 +108,26 @@ Each instance of `Orion.AlertConfigurations` represents one alert definition. No
     * 2 - Critical
     * 3 - Serious
     * 4 - Notice
+
+### Verb: Export
+
+```csharp
+string Export(int alertId)
+```
+
+This verb can be used to export an alert for the purpose of backup, transfer to another Orion system, or programmatic modification. The returned string is in XML format.
+
+### Verb: Import
+
+```csharp
+class AlertImportResult
+{
+    int? AlertId;
+    string Name;
+    string MigrationMessage;
+}
+
+AlertImportResult Import(string alertXml)
+```
+
+This verb can be used to import an alert definition. The format for the `alertXml` parameter is the same as the string returned by the `Export` verb. It is also the file format used when you export an alert definition from the alert management UI.
