@@ -131,3 +131,20 @@ AlertImportResult Import(string alertXml)
 ```
 
 This verb can be used to import an alert definition. The format for the `alertXml` parameter is the same as the string returned by the `Export` verb. It is also the file format used when you export an alert definition from the alert management UI.
+
+### PowerShell and alert export/import
+
+A logical thing to do when exporting an alert is to write it to a file. If you are using the [[PowerShell]] cmdlets for SWIS there are a few pitfalls to avoid. `Invoke-SwisVerb` returns an XML element, so you need to access the `InnerText` property to get just a plain string, like this:
+
+```powershell
+$swis = Connect-Swis -Hostname myorion -Username me -Password swordfish
+$ExportedAlert = Invoke-SwisVerb $swis Orion.AlertConfigurations Export @(42)
+Set-Content MeaningOfLifeAlert.xml $ExportedAlert.InnerText
+```
+
+To read that file back as a string, you would expect to use `Get-Content`, but beware: the default behavior of `Get-Content` is to split the file into an array of lines. To get the whole file as a single string, add the `-Raw` switch, like this:
+
+```powershell
+$AlertXml = Get-Content MeaningOfLifeAlert.xml -Raw
+Invoke-SwisVerb $swis Orion.AlertConfigurations Import @($AlertXml)
+```
