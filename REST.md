@@ -10,7 +10,7 @@ The easiest way to explain the formats of the requests and responses for various
 
 ### Query Request
 
-```
+```text
 GET https://localhost:17778/SolarWinds/InformationService/v3/Json/Query?query=SELECT+Uri+FROM+Orion.Pollers+ORDER+BY+PollerID+WITH+ROWS+1+TO+3+WITH+TOTALROWS HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
@@ -45,7 +45,7 @@ Body reformatted for easier reading
 
 ### Query with Parameters Request
 
-```
+```text
 POST https://localhost:17778/SolarWinds/InformationService/v3/Json/Query HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
@@ -68,9 +68,9 @@ Request body reformatted for easier reading:
 }
 ```
 
-###Query with Parameters Response
+### Query with Parameters Response
 
-```
+```text
 HTTP/1.1 200 OK
 Content-Length: 99
 Content-Type: application/json
@@ -80,7 +80,7 @@ Date: Tue, 07 Aug 2012 17:36:27 GMT
 {"totalRows":1,"results":[{"Uri":"swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=9"}]}
 ```
 
-####Example query request with a multi-valued parameter
+#### Example query request with a multi-valued parameter
 
 To send a multi-valued parameter for use with a `WHERE x IN (...)`-style query, encode the value as a JSON array, like this:
 
@@ -88,7 +88,7 @@ To send a multi-valued parameter for use with a `WHERE x IN (...)`-style query, 
 {
   "query": "SELECT NodeID, Caption FROM Orion.Nodes WHERE NodeID IN @ids",
   "parameters": {
-  	"ids": [2,4,6]
+    "ids": [2,4,6]
   }
 }
 ```
@@ -107,7 +107,7 @@ Content-Length: 39
 ["SELECT B.Caption FROM Orion.Nodes B"]
 ```
 
-###Invoke Response
+### Invoke Response
 
 ```json
 HTTP/1.1 200 OK
@@ -149,7 +149,7 @@ Date: Fri, 27 Jul 2012 19:27:11 GMT
 
 ### Read Request
 
-```
+```text
 GET https://localhost:17778/SolarWinds/InformationService/v3/Json/swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=6 HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
@@ -185,7 +185,7 @@ Content-Length: 29
 
 ### Update Response
 
-```
+```text
 HTTP/1.1 200 OK
 Content-Length: 0
 Server: Microsoft-HTTPAPI/2.0
@@ -219,7 +219,7 @@ Content-Length: 314
 
 ### BulkUpdate Response
 
-```
+```text
 HTTP/1.1 200 OK
 Content-Length: 0
 Server: Microsoft-HTTPAPI/2.0
@@ -228,7 +228,7 @@ Date: Fri, 03 Jul 2014 19:32:06 GMT
 
 ### Delete Request
 
-```
+```text
 DELETE https://localhost:17778/SolarWinds/InformationService/v3/Json/swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=16 HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
@@ -238,7 +238,7 @@ Accept: */*
 
 ### Delete Response
 
-```
+```text
 HTTP/1.1 200 OK
 Content-Length: 0
 Server: Microsoft-HTTPAPI/2.0
@@ -266,7 +266,7 @@ Content-Length: 232
 
 ### BulkDelete Response
 
-```
+```text
 HTTP/1.1 200 OK
 Content-Length: 0
 Server: Microsoft-HTTPAPI/2.0
