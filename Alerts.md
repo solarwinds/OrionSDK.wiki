@@ -62,7 +62,15 @@ For global alert configurations that examine the state of the whole monitored en
 
 ## Orion.AlertActiveObject
 
-Most alerts trigger on a single object, like "node is down" or "volume free space is low". It is also possible to create alerts whose condition spans multiple objects, like "at least 5 nodes have high CPU" or "Both Web Server 1 and Web Server 2 are down". This entity is only applicable for the latter kind of alert. Each instance of `Orion.AlertActiveObject` represents one of the objects that contributed to triggering the alert. Important properties:
+This entity is used for cumulative alert resolution.
+Cumulative alert is type of alert when condition spans multiple objects, like "at least 5 nodes have high CPU" or "Both Web Server 1 and Web Server 2 are down".
+
+More information about cumulative alerts and how to set up them here: [Wait for multiple objects to meet the trigger condition](http://www.solarwinds.com/documentation/en/flarehelp/orionplatform/content/core-waiting-for-multiple-objects-to-meet-the-trigger-condition-sw983.htm?CMPSource=THW&CMP=DIRECT)
+
+When such cumulative alert exists then active objects related to this alert are stored in table Orion.AlertActiveObjects and each instance of Orion.AlertActiveObject represents one of the objects that contributed to triggering the cumulative alert. Entity Orion.AlertActiveObjects is used only for cumulative alert resolution and otherwise is empty.
+
+
+Important properties:
 
 * `AlertActiveID` - The active alert instance that this object contributes to triggering
 * `EntityUri` - The SWIS Uri for the object that contributed to triggering the alert
