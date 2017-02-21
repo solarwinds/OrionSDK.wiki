@@ -60,14 +60,13 @@ Instances of `Orion.AlertObjects` exist to hold additional details about objects
 For global alert configurations that examine the state of the whole monitored environment, `EntityUri`, `EntityDetailsUrl`, and the `RelatedNode...` properties will be blank; `EntityCaption` will be something like "38 interfaces" rather than being the name of a specific object. For these types of alerts, the details of what objects triggered the alert together can be found in `Orion.AlertActiveObject` instead.
 
 
-## Orion.AlertActiveObject
+## Orion.AlertActiveObjects
 
-This entity is used for cumulative alert resolution.
-Cumulative alert is type of alert when condition spans multiple objects, like "at least 5 nodes have high CPU" or "Both Web Server 1 and Web Server 2 are down".
+This entity is used for tracking cumulative alerts. A cumulative alert is an alert whose condition spans multiple objects, such as "at least 5 nodes have high CPU" or "Both Web Server 1 and Web Server 2 are down".
 
-More information about cumulative alerts and how to set up them here: [Wait for multiple objects to meet the trigger condition](http://www.solarwinds.com/documentation/en/flarehelp/orionplatform/content/core-waiting-for-multiple-objects-to-meet-the-trigger-condition-sw983.htm?CMPSource=THW&CMP=DIRECT)
+You can get more information about cumulative alerts and how to set up them here from the KB article [Wait for multiple objects to meet the trigger condition](http://www.solarwinds.com/documentation/en/flarehelp/orionplatform/content/core-waiting-for-multiple-objects-to-meet-the-trigger-condition-sw983.htm?CMPSource=THW&CMP=DIRECT).
 
-When such cumulative alert exists then active objects related to this alert are stored in table Orion.AlertActiveObjects and each instance of Orion.AlertActiveObject represents one of the objects that contributed to triggering the cumulative alert. Entity Orion.AlertActiveObjects is used only for cumulative alert resolution and otherwise is empty.
+When a cumulative alert exists then active objects related to this alert are stored in `Orion.AlertActiveObjects` and each instance tracks one of the objects that contributed to triggering the cumulative alert. The `Orion.AlertActiveObjects` entity is used only for cumulative alert resolution and otherwise is empty.
 
 
 Important properties:
