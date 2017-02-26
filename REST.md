@@ -226,6 +226,39 @@ Server: Microsoft-HTTPAPI/2.0
 Date: Fri, 03 Jul 2014 19:32:06 GMT
 ```
 
+### BulkUpdate Request (Custom Properties)
+
+```json
+POST https://localhost:17778/SolarWinds/InformationService/v3/Json/BulkUpdate HTTP/1.1
+Authorization: Basic YWRtaW46
+User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
+Host: localhost:17778
+Accept: */*
+Content-Type: application/json
+Content-Length: 148
+
+{
+  "uris":[
+    "swis://mrxinu.local/Orion/Orion.Nodes/NodeID=81/CustomProperties",
+    "swis://mrxinu.local/Orion/Orion.Nodes/NodeID=82/CustomProperties",
+    "swis://mrxinu.local/Orion/Orion.Nodes/NodeID=83/CustomProperties",
+    "swis://mrxinu.local/Orion/Orion.Nodes/NodeID=84/CustomProperties"
+  ],
+  "properties":{
+    "City": "Serenity Valley"
+  }
+}
+```
+
+### BulkUpdate Response (Custom Properties)
+
+```text
+HTTP/1.1 200 OK
+Content-Length: 0
+Server: Microsoft-HTTPAPI/2.0
+Date: Fri, 03 Jul 2014 19:32:06 GMT
+```
+
 ### Delete Request
 
 ```text
