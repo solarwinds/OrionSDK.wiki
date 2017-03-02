@@ -305,3 +305,6 @@ Content-Length: 0
 Server: Microsoft-HTTPAPI/2.0
 Date: Fri, 03 Jul 2014 19:32:06 GMT
 ```
+
+## Note
+When calling SWIS verbs with REST API, you need to provide the arguments as a JSON array. Verb arguments are positional, not named.
