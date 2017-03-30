@@ -1,0 +1,118 @@
+# Agents
+
+Agents on the Orion Platform are managed through the `Orion.AgentManagement.Agent` entity. Each instance of `Orion.AgentManagement.Agent` represents one agent. 
+
+## Verbs
+
+The `Orion.AgentManagement.Agent` entity provides a number of verbs to deploy and manage agents. Parameters are listed in C# syntax.
+
+### ApproveReboot
+
+```csharp
+public bool ApproveReboot(int agentId);
+```
+
+### ApproveUpdate
+
+```csharp
+public void ApproveUpdate(int agentId);
+```
+
+### AssignToEngine
+
+```csharp
+public bool AssignToEngine(int agentId, int pollerId);
+```
+
+Changes the polling engine that manages a particular agent. In the case of an agent that uses server-initiated communication, this changes which Orion server will connect to the agent. In the case of agent-initiated communication, this changes which Orion server the agent connects to.
+
+### Delete
+
+```csharp
+public void Delete(int agentId);
+```
+
+Causes the Orion server to abandon and forget about the specified agent. This does not remove the SolarWinds agent software from the target. To do remove the agent software from the target, call [Uninstall](#uninstall) instead.
+
+### Deploy
+
+```csharp
+public int Deploy(
+    int pollingEngineId,
+    string agentName,
+    string hostname,
+    string ipAddress,
+    string machineUserName,
+    string machinePassword,
+    string additionalUsername = null,
+    string additionalPassword = null,
+    bool passwordIsPrivateKey = false,
+    string privateKeyPassword = null,
+    int agentMode = (int)AgentMode.Auto,
+    string installPackageFallbackId = null);
+```
+
+### DeployPlugin
+
+```csharp
+public void DeployPlugin(int agentId, string pluginId);
+```
+
+### DeployToNode
+
+```csharp
+public int DeployToNode(
+    int nodeId,
+    string machineUserName = null,
+    string machinePassword = null,
+    string additionalUsername = null,
+    string additionalPassword = null,
+    bool passwordIsPrivateKey = false,
+    string privateKeyPassword = null,
+    int agentMode = (int)AgentMode.Auto,
+    string installPackageFallbackId = null);
+```
+
+### RedeployPlugin
+
+```csharp
+public void RedeployPlugin(int agentId, string pluginId);
+```
+
+### TestWithEngine
+
+```csharp
+public bool TestWithEngine(int agentId, int pollerId);
+```
+
+### Uninstall
+
+```csharp
+public bool Uninstall(int agentId);
+```
+
+### UninstallPlugin
+
+```csharp
+public void UninstallPlugin(int agentId, string pluginId);
+```
+
+### ValidateDeploymentCredentials
+
+Tests a credentials for agent deployment.
+
+```csharp
+public Tuple<bool, string, int, int> ValidateDeploymentCredentials(
+    int pollingEngineId,                     // ID of engine from which deployment will be performed
+    string hostname,                         // Hostname of target machine
+    string ipAddress,                        // IP address of target machine
+    string machineUserName,                  // Username for deployment
+    string machinePassword,                  // Password for deployment
+    string additionalUsername = null,        // Optional additional username for privilege elevation (sudo)
+    string additionalPassword = null,        // Optional additional password for privilege elevation
+    bool passwordIsPrivateKey = false,       // If true then machinePassword contains private key of authentication certificate
+    string privateKeyPassword = null,        // Optional password to private key. Used only if passwordIsPrivateKey is true.
+    string installPackageFallbackId = null); // If credential test can't automatically detect install package this value can be used to manually define install package for the test.
+```
+
+Returns 4-Tuple of bool, string, int, and int. The boolean tells if credentials are valid. The string contains an error message if credentials are not valid. The first int tells if there is an agent on the machine already installed (monitored by either this or another server); the values are defined by the `SolarWinds.AgentManagement.Contract.AgentDetectionInfo` enum. The second int tells what is the failure code; the values are defined by the `SolarWinds.AgentManagement.Contract.DeploymentFailureReason` enum.
