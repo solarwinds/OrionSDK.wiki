@@ -52,6 +52,8 @@ public int Deploy(
     string installPackageFallbackId = null);
 ```
 
+The [DeployAgentViaVerb.ps1](https://github.com/solarwinds/OrionSDK/blob/master/Samples/PowerShell/DeployAgentViaVerb.ps1) sample shows several variations on how to call the `Deploy` verb. It also includes descriptions of the various parameters.
+
 ### DeployPlugin
 
 ```csharp
