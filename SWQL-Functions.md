@@ -16,7 +16,7 @@ SolarWinds Query Language supports a number of built-in functions that can be us
 
 ## Date/time Functions
 
-* `AddDate(n, d)` - Returns a date `n` years after `d`.
+* `AddDate(u, n, d)` - Returns a date `n` units after `d`, where the unit is specified by the first parameter `u`, which must be one of: `'millisecond'`, `'second'`, `'minute'`, `'hour'`, `'day'`, `'week'`, `'month'`, or `'year'`. The `u` argument must be a string literal. It can't be a query parameter or value derived from the data.
 * `AddDay(n, d)` - Returns a date `n` days after `d`.
 * `AddHour(n, d)` - Returns a date `n` hours after `d`.
 * `AddMillisecond(n, d)` - Returns a date `n` milliseconds after `d`.
