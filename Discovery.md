@@ -103,7 +103,7 @@ $DeleteProfileAfterDiscoveryCompletes = "true"
 $StartDiscoveryContext = ([xml]"
 <StartDiscoveryContext xmlns='http://schemas.solarwinds.com/2012/Orion/Core' xmlns:i='http://www.w3.org/2001/XMLSchema-instance'>
     <Name>Script Discovery $([DateTime]::Now)</Name>
-    <EngineId>$EngindId</EngineId>
+    <EngineId>$EngineID</EngineId>
     <JobTimeoutSeconds>3600</JobTimeoutSeconds>
     <SearchTimeoutMiliseconds>2000</SearchTimeoutMiliseconds>
     <SnmpTimeoutMiliseconds>2000</SnmpTimeoutMiliseconds>
@@ -172,7 +172,7 @@ $Result = Get-SwisData $swis "SELECT Result, ResultDescription, ErrorMessage, Ba
 | 4 | Not scheduled - a discovery profile that has not run and is not scheduled to run |
 | 5 | Scheduled - this discovery profile has not run yet, but will in the future |
 | 6 | Not completed - this discovery profile was canceled |
-| 7 | Canceling - cancellation was requested but not yet processed |
+| 7 | Canceling - cancelation was requested but not yet processed |
 | 8 | Ready for import - discovery completed, but without auto-import; go to the website to import nodes |
 
 If the discovery completed successfully (Result = 2), then the `Orion.DiscoveryLogItems` table has the list of nodes and other objects that was imported:
