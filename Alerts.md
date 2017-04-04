@@ -1,6 +1,6 @@
 # Alert Entities
 
-Orion Alerts are reported by a collection of related SWIS entities. All of these are new in Orion Platform 2015.1, which is the basis of NPM 11.5, SAM 6.2, and other early 2015 releases.
+Orion Alerts are reported by a collection of related SWIS entities. All of these are new in Orion Platform 2015.1, which is the basis of NPM 11.5, SAM 6.2, and other early 2015 releases, except for Orion.AlertSuppression which was introduced in Orion Platform 2017.1 (NPM 12.1, SAM 6.4 and other early 2017 releases).
 
 
 ## Orion.AlertActive
@@ -155,3 +155,65 @@ To read that file back as a string, you would expect to use `Get-Content`, but b
 $AlertXml = Get-Content MeaningOfLifeAlert.xml -Raw
 Invoke-SwisVerb $swis Orion.AlertConfigurations Import @($AlertXml)
 ```
+
+## Orion.AlertSuppression
+
+Each instance of `Orion.AlertSuppression` represents one scheduled occurence of muting alerts for one entity. This is different from unmanaging the entity—unmanaging an entity sets the entities status to "Unmanaged" and pauses statistics collection for that entity; muting alerts merely causes alerts to not trigger.
+
+The properties of `Orion.AlertSuppression` are:
+
+* `ID` - unique identifier for this `Orion.AlertSuppression` record
+* `EntityUri` - the Uri of the entity to suppress alerts for. Children of this entity will also have alerts suppressed.
+* `SuppressFrom` - date/time to start suppressing alerts
+* `SuppressUntil` - date/time to stop suppression alerts. If this is `NULL`, then alerts will be suppressed until alerts are explicitly resumed.
+
+### Verb: GetAlertSuppressionState
+
+```csharp
+EntityAlertSuppressionState[] GetAlertSuppressionState(string[] entityUris);
+
+class EntityAlertSuppressionState
+{
+    // The URI of entity which is this state about
+    string EntityUri { get; set; }
+
+    // URI of parent which suppress the entity, can be null.
+    string SuppressedParentUri { get; set; }
+
+    // Mode of the suppression
+    EntityAlertSuppressionMode SuppressionMode { get; set; }
+
+    // Datetime of suppression start
+    DateTime? SuppressedFrom { get; set; }
+
+    // Datetime of suppression end, can be null for infinite suppression
+    DateTime? SuppressedUntil { get; set; }
+}
+
+enum EntityAlertSuppressionMode
+{
+    NotSuppressed = 0,
+    SuppressedByItself = 1,
+    SuppressedByParent = 2,
+    SuppressionScheduledForItself = 3,
+    SuppressionScheduledForParent = 4
+}
+```
+
+`GetAlertSuppressionState` can be used to verify the current alert suppression state of an entity, taking into account possible alert suppression inherited from a parent entity and alert suppression that may be scheduled to being in the future.
+
+### Verb: SuppressAlerts
+
+```csharp
+void SuppressAlerts(string[] entityUris, DateTime? suppressFrom = null, DateTime? suppressUntil = null);
+```
+
+`SuppressAlerts` creates alert suppression records for the specified entity Uris. The `suppressFrom` parameter is optional; if omitted, "now" will be used. The `suppressUntil` parameter is also optional; if omitted, "forever" will be used (the alert suppression must be ended manually in this case.)
+
+### Verb: ResumeAlerts
+
+```csharp
+void ResumeAlerts(string[] entityUris)
+```
+
+`ResumeAlerts` ends alert suppression for the specified Uris.
