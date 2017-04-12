@@ -14,6 +14,8 @@ Topics:
   * [[NTA 4.0 Entity Model]]
 * Network Configuration Manager
   * [[NCM Config Transfer]]
+* IP Address Manager
+  * [[External IPAM API]]
 
 [[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
 
