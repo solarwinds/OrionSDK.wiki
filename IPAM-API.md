@@ -1,3 +1,5 @@
+Starting with IPAM 4.5 (currently in beta as of April 2017), an API is available for managing IP addresses.
+
 # Get first available IP Address for specific subnet
 Method returns first available IP node for the existing subnet. Error will be returned if non-existing subnet will be specified. It doesn't change status of the returned node. 
 
