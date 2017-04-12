@@ -15,7 +15,7 @@ Topics:
 * Network Configuration Manager
   * [[NCM Config Transfer]]
 * IP Address Manager
-  * [[IPAM 4.5 external API]]
+  * [[IPAM API]]
 
 [[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
 
