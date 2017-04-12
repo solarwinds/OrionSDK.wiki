@@ -2,6 +2,42 @@
 
 Agents on the Orion Platform are managed through the `Orion.AgentManagement.Agent` entity. Each instance of `Orion.AgentManagement.Agent` represents one agent. 
 
+## Properties
+
+The `Orion.AgentManagement.Agent` entity has a number of properties related to the identity, configuration, and status and status of the agent. The full list is [here](https://solarwinds.github.io/OrionSDK/schema/Orion.AgentManagement.Agent.html).
+
+The `AgentStatus` property is an integer with the following possible values:
+
+| Value | Definition |
+|------:|------------|
+| 0 | Unknown |
+| 1 | Ok |
+| 2 | UpdateAvailable |
+| 3 | UpdateInProgress |
+| 4 | UpdateFailed |
+| 5 | RebootRequired |
+| 6 | RebootInProgress |
+| 7 | RebootFailed |
+| 8 | PluginUpdatePending |
+
+The `AgentStatusMessage` property provides a human-readable version of the same data.
+
+The `ConnectionStatus` property is an integer with the following possible values:
+
+| Value | Definition |
+|------:|------------|
+| 0 | Unknown |
+| 1 | Ok |
+| 2 | ServiceNotResponding |
+| 3 | DeploymentPending |
+| 4 | DeploymentInProgress |
+| 5 | DeploymentFailed |
+| 6 | InvalidResponse |
+| 7 | WaitingForConnection |
+
+
+The `ConnectionStatusMessage` property provides a human-readable version of the same data.
+
 ## Verbs
 
 The `Orion.AgentManagement.Agent` entity provides a number of verbs to deploy and manage agents. Parameters are listed in C# syntax.
