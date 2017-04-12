@@ -123,6 +123,10 @@ public void RedeployPlugin(int agentId, string pluginId);
 public bool TestWithEngine(int agentId, int pollerId);
 ```
 
+The purpose of `TestWithEngine` is to check whether an agent can communicate with a different polling engine than the one it is currently assigned to. If you reassign an agent without testing first and it turns out that a firewall blocks that communication, Orion would have no way to undo the change since it can no longer talk to the agent.
+
+This verb returns `true` immediately if you call it with the ID of the polling engine the agent is already assigned to, regardless of whether the agent is currently connected. Use the `AgentStatus` and `ConnectionStatus` properties if you just need to check on the status of the agent's normal connection.
+
 ### Uninstall
 
 ```csharp
