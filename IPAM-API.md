@@ -171,7 +171,7 @@ Sample
 Invoke-SwisVerb $swis IPAM.IPAddressManagement AddDnsARecordWithPtr @("QQQ.TestZone.", "10.11.78.25", "10.199.7.82", "TestZone")
 ``` 
  
-# Add Ptr To DNS 'A' record
+# Add PTR To DNS 'A' record
 
 ```csharp
 /// <summary>
@@ -237,7 +237,7 @@ For finding of matching pairs we use query with INNER JOIN.
 
 ```csharp
 /// <summary>
-///  Get A & PTR pair from a specific zone of the given DNS server.
+///  Get A &amp; PTR pair from a specific zone of the given DNS server.
 /// </summary>
 /// <param name="zoneName">DnsServer Zone name</param>
 /// <param name="dnsServerIp">DnsServer address</param>
@@ -340,7 +340,7 @@ Sample
 Invoke-SwisVerb $swis IPAM.AttrDefine DeleteCustomProperty @('Custom_1')
 ```
 
-# CRUD opearations for subnets
+# CRUD operations for subnets
 
 
 Available properties for changing:
