@@ -274,7 +274,7 @@ Invoke-SwisVerb $swis IPAM.DhcpdnsManagement GetAandPTRrecordsForDnsZone  @("255
 /// <param name="addToIpAddress">Add to IP addresses. ('True' or 'False' )</param>
 /// <param name="addToGroups">Add to groups, supernets, subnets, DHCP servers, scopes and DNS servers, zones. ('True' or 'False' )</param>
 /// <returns>Operation result. True='Operation was successful', False='Operation failed'</returns>
-bool AddCustomField(string propertyName, string description, int maxStringLength, string attributeType = "Text", string linkTitle = "", bool addToIpAddress = false, bool addToGroups = false)
+bool AddCustomProperty(string propertyName, string description, int maxStringLength, string attributeType = "Text", string linkTitle = "", bool addToIpAddress = false, bool addToGroups = false)
 ```
 
 Sample
