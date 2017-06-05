@@ -10,7 +10,7 @@ Method returns first available IP node for the existing subnet. Error will be re
 /// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1"</param>
 /// <param name="subnetCidr">Subnet CIDR.</param>
 /// <returns>First Available IpAddress from Subnet</returns>
-string GetFirstAvailableIp(string subnetAddress, string subnetCid)
+string GetFirstAvailableIp(string subnetAddress, string subnetCidr)
 ```
 
 Sample
