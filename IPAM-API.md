@@ -1,5 +1,45 @@
 Starting with IPAM 4.5 (currently in beta as of April 2017), an API is available for managing IP addresses.
 
+# Add PTR record
+We can use this method in order to add PTR record to DNS zone without adding A record. 
+
+```csharp
+// <summary>
+/// Create PTR record
+/// </summary>
+/// <param name="recordName">Dns Record Name</param>
+/// <param name="recordData">Dns Zone Name</param>
+/// <param name="dnsIpAddress">DnsServer IpAddress</param>
+/// <param name="dnsZoneName">DnsServer Zone name</param>
+/// <returns>Message about result status</returns>
+public string AddPtrRecord(string recordName, string recordData, string dnsIpAddress, string dnsZoneName)
+```
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.IPAddressManagement AddPtrRecord @("10.10.11.111", "roman.zone.", "10.199.1.149", "10.10.in-addr.arpa")
+```
+# Remove PTR Record
+We can use this method in order to remove PTR record. 
+
+```csharp
+/// <summary>
+/// Removes PTR record
+/// </summary>
+/// <param name="recordName">Dns Record Name</param>
+/// <param name="dnsIpAddress">DnsServer IpAddress.</param>
+/// <param name="dnsZoneName">DnsServer Zone name</param>
+/// <param name="isRetryingDnsZoneSearch">Enables search into other dnsZones e.x. when we specify if record doesn't  exist in "10.10.10.in-addr.arpa" verb will check "10.10.in-addr.arpa" and "10.in-addr.arpa" </param>
+public string RemovePtrRecord(string recordName, string dnsIpAddress, string dnsZoneName, bool isRetryingDnsZoneSearch = false)
+```
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.IPAddressManagement RemovePtrRecord @("1.10.10.10.in-addr.arpa.","10.199.1.149", "10.10.10.in-addr.arpa")
+```
+
 # Get first available IP Address for specific subnet
 Method returns first available IP node for the existing subnet. Error will be returned if non-existing subnet will be specified. It doesn't change status of the returned node. 
 
