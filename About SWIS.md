@@ -32,20 +32,4 @@ SWIS supports an interface for creating, reading, updating, and deleting entitie
 
 However, there may be entity types that do not support this interface or provide only limited support due to technical or design reasons. In these cases, the operations may reject requests.
 
-### SWIS URI
-
-CRUD operations use URIs to address entities. The format of the URIs is outlined in the diagram below and allows you to select particular entities. SWIS does not define a URI for entity types without at least one key property defined, so you cannot use these entities with CRUD operations. You can view the key properties for an entity type in the tree pane of SWQL Studio.
-
-URI format:
-
-```
-swis://<host>/<endpoint>/<entity type>/<key filter>[/<nav property>[/<key filter>][…]]
-```
-
-Examples:
-
-```
-swis://localhost/Orion/Orion.Nodes/NodeID=1
-swis://localhost/Orion/Orion.Nodes/NodeID=1/Interfaces/InterfaceID=2
-swis://localhost/Orion/Orion.Nodes/NodeID=1/CustomProperties
-```
+CRUD operations operate on SWIS [[Uris]]. Create returns the Uri of the new entity. Read, Update, and Delete take one or more Uris as input.
