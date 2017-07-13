@@ -181,4 +181,39 @@ If the discovery completed successfully (Result = 2), then the `Orion.DiscoveryL
 Get-SwisData $swis "SELECT EntityType, DisplayName, NetObjectID FROM Orion.DiscoveryLogItems WHERE BatchID = @batchId" @{batchId = $Result.BatchID}
 ```
 
+## Importing discovery results
+When discovery is started with property IsAutoImport=FALSE, discovery results are not imported automatically but are stored and can be imported later. 
+Results can be imported when discovery is finished (see the check of discovery results above) using following script:
 
+```powershell
+$ImportConfiguration = ([xml]"
+<DiscoveryImportConfiguration xmlns='http://schemas.solarwinds.com/2008/Core'>
+	<DeleteProfileAfterImport>true</DeleteProfileAfterImport>
+	<NodeIDs xmlns:a='http://schemas.microsoft.com/2003/10/Serialization/Arrays' />
+	<ProfileID>214</ProfileID>
+</DiscoveryImportConfiguration>
+").DocumentElement
+
+$id = Invoke-SwisVerb $swis Orion.Discovery ImportDiscoveryResults @($ImportConfiguration)
+```
+
+Input parameter of verb `ImportDiscoveryResults` is object with three properties:
+1. ProfileID - profile ID of discovery run
+1. NodeIDs - array of nodes that should be imported. If empty, all discovered nodes will be imported.
+1. DeleteProfileAfterImport - flag to specify if profile should be deleted after import
+
+It is currently not possible to filter node child objects (e.g. import only specific node interfaces, volumes etc.)
+
+Below is example how discovered nodes can be filtered before import. Node IDs can be found in 'Orion.DiscoveredNodes' entity.
+
+```powershell
+$ImportConfiguration = ([xml]"
+<DiscoveryImportConfiguration xmlns='http://schemas.solarwinds.com/2008/Core'>
+	<DeleteProfileAfterImport>true</DeleteProfileAfterImport>
+	<NodeIDs xmlns:a='http://schemas.microsoft.com/2003/10/Serialization/Arrays' >
+		<a:int>1</a:int>
+	</NodeIDs>
+	<ProfileID>214</ProfileID>
+</DiscoveryImportConfiguration>
+").DocumentElement
+```
