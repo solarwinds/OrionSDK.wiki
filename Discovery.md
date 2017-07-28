@@ -204,7 +204,7 @@ Input parameter of verb `ImportDiscoveryResults` is object with three properties
 
 It is currently not possible to filter node child objects (e.g. import only specific node interfaces, volumes etc.)
 
-Below is example how discovered nodes can be filtered before import. Node IDs can be found in 'Orion.DiscoveredNodes' entity.
+Below is example how discovered nodes can be filtered before import. Node IDs can be found in `Orion.DiscoveredNodes` entity.
 
 ```powershell
 $ImportConfiguration = ([xml]"
@@ -217,3 +217,18 @@ $ImportConfiguration = ([xml]"
 </DiscoveryImportConfiguration>
 ").DocumentElement
 ```
+
+The value returned from `ImportDiscoveryResults` is a GUID for tracking the progress of the import process. You can send this value to `Orion.Discovery.GetImportDiscoveryResultsProgress` to get an object with status.
+
+```powershell
+$status Invoke-SwisVerb $swis Orion.Discovery GetImportDiscoveryResultsProgress @($id)
+```
+
+The status object has these properties:
+
+1. Finished - boolean indicating whether the import has completed or is still running
+2. OverallProgress - percent complete for the import process
+3. PhaseProgress - percent complete for the current import phase
+4. PhaseName - a string indicating what phase of the import is currently running
+5. NewLogText - text describing what has been imported so far. In a large discovery job, this text will be capped at 128kB and subsequent calls to `GetImportDiscoveryResultsProgress` will page through the complete text
+
