@@ -199,7 +199,7 @@ $id = Invoke-SwisVerb $swis Orion.Discovery ImportDiscoveryResults @($ImportConf
 
 Input parameter of verb `ImportDiscoveryResults` is object with three properties:
 1. ProfileID - profile ID of discovery run
-1. NodeIDs - array of nodes that should be imported. If empty, all discovered nodes will be imported.
+1. NodeIDs - array of nodes that should be imported. Discovered nodeIDs can be resolved using query `SELECT NodeID, ProfileID FROM Orion.DiscoveredNodes WHERE ProfileID = 2  #replace with specific profileID` Providing empty array import all discovered nodes but does not import child objects (e.g. interfaces).
 1. DeleteProfileAfterImport - flag to specify if profile should be deleted after import
 
 It is currently not possible to filter node child objects (e.g. import only specific node interfaces, volumes etc.)
