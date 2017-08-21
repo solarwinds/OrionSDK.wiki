@@ -1,21 +1,21 @@
 # Using the SolarWinds Information Service from PowerShell
 
-The Orion SDK includes a snapin for Windows PowerShell in `SwisPowerShell.dll`. The default location for this file is `Installation Folder\SolarWinds\Orion SDK\SWQL Studio`. The Orion SDK installer automatically registers this snapin for 32-bit PowerShell and, on 64-bit systems, 64-bit PowerShell.
+SolarWinds provides a Windows PowerShell module called [SwisPowerShell](https://www.powershellgallery.com/packages/SwisPowerShell) for working with the SolarWinds Information Service. To install this module from the PowerShell Gallery, use `Install-Module SwisPowerShell`.
 
-## Using SwisSnapin
+## Using SwisPowerShell
 
 After installing `SwisPowerShell.dll`, use the following steps to run a query from PowerShell:
 
 1.	Start Windows PowerShell.
-2.	Run the command, `Add-PSSnapin SwisSnapin` to load `SwisSnapin` into the current PowerShell runspace.
+2.	Run the command, `Import-Module SwisPowerShell` to load `SwisPowerShell` into the current PowerShell runspace.
 3.	Run the command, `$swis = Connect-Swis`, and then provide your Orion credentials.
 4.	Run the command, `Get-SwisData $swis 'SELECT NodeID, Caption FROM Orion.Nodes'`. SWIS returns the results in PowerShell.
 
 In PowerShell terms, the results from Step 4 are returned as a set of objects with two properties: `NodeID` and `Caption` so you can manipulate them using the standard PowerShell syntax and commands. For example, use `Get-SwisData $swis 'SELECT NodeID, Caption FROM Orion.Nodes' | Export-Csv nodes.csv` to create a CSV file from the query results.
 
-## Cmdlets Provided by SwisSnapin
+## Cmdlets Provided by SwisPowerShell
 
-SwisSnapin provides the following PowerShell cmdlets.
+SwisPowerShell provides the following PowerShell cmdlets.
 
 ### Connect-Swis
 
@@ -27,7 +27,7 @@ Arguments:
 	* Credential (a PSCredential object)
 	* Username and Password (strings)
 	* Trusted (uses the current Windows token for authentication)
-	* Certificate (uses the local Orion server certificate. This will only work when running `SwisSnapin` on an Orion server)
+	* Certificate (uses the local Orion server certificate. This will only work when running `SwisPowerShell` on an Orion server)
 
 This returns a SWIS connection object. For example:
 
@@ -151,3 +151,11 @@ Remove-SwisObject $swis -Uri 'swis://localhost/Orion/Orion.Pollers/PollerID=1'
 ```
 
 Remove-SwisObject also supports deleting multiple objects in one operation by omitting the Uri argument and passing the Uri values through the PowerShell pipeline. See Set-SwisObject for some examples of how to do this.
+
+## Migrating from SwisSnapin
+
+Previously, the recommended way to access SWIS from PowerShell was to use a PowerShell snapin called `SwisSnapin`. PowerShell modules have replaced snapins as the recommended way to extend PowerShell, so the `SwisPowerShell` module replaces the older `SwisSnapin`. The Orion SDK installer still include `SwisSnapin`, so your existing scripts that use it will still work.
+
+The cmdlets provided by the `SwisPowerShell` module and `SwisSnapin` are the same (literally—it is the same code). To convert scripts written for `SwisSnapin` to use `SwisPowerShell` instead, the only change required is to replace the `Add-PSSnapin SwisSnapin` line with `Import-Module SwisPowerShell` instead.
+
+It is not a problem to have both `SwisPowerShell` and `SwisSnapin` installed.
