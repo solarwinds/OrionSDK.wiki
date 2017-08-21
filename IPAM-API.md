@@ -445,6 +445,19 @@ Create: New-SwisObject $swis -EntityType 'IPAM.IPNode' -Properties @{ SubnetId=2
 
 > Warning: the current release of IPAM has a bug that makes the Create operation for `IPAM.IPNode` unusable.
 
+## IPNodeStatus values
+
+The `Status` property of `IPAM.IPNode` has the following possible values:
+
+|Value|Name     |
+|----:|---------|
+|    0|Unknown  |
+|    1|Used     |
+|    2|Available|
+|    4|Reserved |
+|    8|Transient|
+|   16|Blocked  |
+
 # Setting custom property values on IP addresses and IPAM groups
 
 The IPAM API does not currently support setting custom property values on IP addresses or IPAM groups/subnets/supernets.
