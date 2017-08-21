@@ -443,6 +443,8 @@ Update: Set-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.IPNode/IpNodeId=2
 Create: New-SwisObject $swis -EntityType 'IPAM.IPNode' -Properties @{ SubnetId=22; IPAddress='10.20.30.40' }
 ```
 
+> Warning: the current release of IPAM has a bug that makes the Create operation for `IPAM.IPNode` unusable.
+
 # Setting custom property values on IP addresses and IPAM groups
 
 The IPAM API does not currently support setting custom property values on IP addresses or IPAM groups/subnets/supernets.
