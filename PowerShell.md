@@ -4,7 +4,7 @@ SolarWinds provides a Windows PowerShell module called [SwisPowerShell](https://
 
 ## Using SwisPowerShell
 
-After installing `SwisPowerShell.dll`, use the following steps to run a query from PowerShell:
+After installing `SwisPowerShell`, use the following steps to run a query from PowerShell:
 
 1.	Start Windows PowerShell.
 2.	Run the command, `Import-Module SwisPowerShell` to load `SwisPowerShell` into the current PowerShell runspace.
