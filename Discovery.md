@@ -202,7 +202,7 @@ Input parameter of verb `ImportDiscoveryResults` is object with three properties
 1. NodeIDs - array of nodes that should be imported. Discovered nodeIDs can be resolved using query `SELECT NodeID, ProfileID FROM Orion.DiscoveredNodes WHERE ProfileID = 2  #replace with specific profileID` Providing empty array import all discovered nodes but does not import child objects (e.g. interfaces).
 1. DeleteProfileAfterImport - flag to specify if profile should be deleted after import
 
-It is currently not possible to filter node child objects (e.g. import only specific node interfaces, volumes etc.)
+It is currently not possible to filter node child objects (e.g. import only specific node interfaces, volumes etc.) when using IsAutoImport=FALSE and calling `ImportDiscoveryResults` later. You can filter interfaces (but not volumes or other objects) when using IsAutoImport=TRUE - see [here](#interfaces-plugin-configuration).
 
 Below is example how discovered nodes can be filtered before import. Node IDs can be found in `Orion.DiscoveredNodes` entity.
 
