@@ -1,4 +1,4 @@
-Starting with IPAM 4.5 (currently in beta as of April 2017), an API is available for managing IP addresses.
+Starting with IPAM 4.5, an API is available for managing IP addresses.
 
 # Add PTR record
 We can use this method in order to add PTR record to DNS zone without adding A record. 
