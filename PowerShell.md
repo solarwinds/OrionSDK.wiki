@@ -60,6 +60,12 @@ Takes three arguments:
 This returns a set of PowerShell objects representing the query results. The Parameters argument can be used to supply the values of query parameters. For example:
 
 ```powershell
+Get-SwisData -SwisConnection $swis -Query 'SELECT NodeID, Caption FROM Orion.Nodes WHERE Vendor= @v' -Parameters @{ v = 'Cisco' }
+```
+
+You can omit the names of the switches for a shorter command line:
+
+```powershell
 Get-SwisData $swis 'SELECT NodeID, Caption FROM Orion.Nodes WHERE Vendor= @v' @{ v = 'Cisco' }
 ```
 
