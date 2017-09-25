@@ -380,24 +380,6 @@ Sample
 Invoke-SwisVerb $swis IPAM.AttrDefine DeleteCustomProperty @('Custom_1')
 ```
 
-# Change Disable Auto Scanning
-
-```csharp
-/// <summary>
-/// IPAM 4.6
-/// Change DisableAutoScanning flag for a specific Group Node
-/// </summary>
-/// <param name="groupId">Group Node Id</param>
-/// <param name="disableAutoScanning">disableAutoScanning flag value</param>
-void ChangeDisableAutoScanning(int groupId, bool disableAutoScanning)
-```
-
-Sample
-
-```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement ChangeDisableAutoScanning  @(102, "false")
-```
-
 # CRUD operations for subnets
 
 
