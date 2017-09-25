@@ -133,6 +133,7 @@ Created subnet will be plaeced under the root folder in the IPAM group tree. Pos
 /// <param name="subnetAddress">Subnet IpAddress.</param>
 /// <param name="rawCidr">Subnet CIDR</param>
 void CreateSubnet(string subnetAddress, string rawCidr)
+```  
 
 Sample
 
@@ -153,6 +154,7 @@ Creates Global IPv6 prefix and  subnet will be plaeced under the root folder in 
 /// <param name="subnetAddress">Subnet IpV6Address like : 2001:10:100:112::</param>
 /// <param name="rawCidr">Subnet CIDR</param>
 public void CreateIPv6Subnet(string prefix, string prefixName, bool isNewPrefix, string subnetAddress, string rawCidr)
+```  
 
 Sample
 
