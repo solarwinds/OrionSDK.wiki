@@ -542,21 +542,31 @@ Update: Set-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.IPNode/IpNodeId=2
 Create: New-SwisObject $swis -EntityType 'IPAM.IPNode' -Properties @{ SubnetId=22; IPAddress='10.20.30.40' }
 ```
 
-> Warning: the current release of IPAM has a bug that makes the Create operation for `IPAM.IPNode` unusable.
+# CRUD operations for IPAM.IpNodeAttr
 
-## IPNodeStatus values
+By default IPAM.IpNodeAttr doesn't have any predefined properties. User should create custom property before applying CRUD operation to it.
 
-The `Status` property of `IPAM.IPNode` has the following possible values:
+Sample
 
-|Value|Name     |
-|----:|---------|
-|    0|Unknown  |
-|    1|Used     |
-|    2|Available|
-|    4|Reserved |
-|    8|Transient|
-|   16|Blocked  |
+```powershell
+Create: New-SwisObject $swis -EntityType 'IPAM.IPNodeAttr' -Properties @{ IPNodeId = 1; }
 
-# Setting custom property values on IP addresses and IPAM groups
+Update: Set-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.IPNode/IpNodeId=1/Custom' -Properties @{ Custom_1 = 'test1' }
 
-The IPAM API does not currently support setting custom property values on IP addresses or IPAM groups/subnets/supernets.
+Delete: Remove-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.IPNode/IpNodeId=1/Custom'
+```
+
+# CRUD operations for IPAM.GroupNodeAttr
+
+By default IPAM.GroupNodeAttr doesn't have any predefined properties. User should create custom property before applying CRUD operation to it.
+
+Sample
+
+```powershell
+Create: New-SwisObject $swis -EntityType 'IPAM.GroupNodeAttr' -Properties @{ GroupId = 101; Custom_1 = 'initialValue'; }
+
+Update: Set-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.GroupReport/GroupId=101/Custom' -Properties @{ Custom_1 = 'test1' }
+
+Delete: Remove-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.GroupReport/GroupId=101/Custom'  
+```
+
