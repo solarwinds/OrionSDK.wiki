@@ -5,7 +5,6 @@ We can use this method in order to add PTR record to DNS zone without adding A r
 
 ```csharp
 // <summary>
-/// IPAM 4.6
 /// Create PTR record
 /// </summary>
 /// <param name="recordName">Dns Record Name</param>
@@ -46,7 +45,6 @@ Method returns first available IP node for the existing subnet. Error will be re
 
 ```csharp
 /// <summary>
-/// IPAM 4.6
 /// Get first available IP Address for specific subnet
 /// </summary>
 /// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1" or "0000:0000:0000:0000:0000:0000:0000:0000"</param>
@@ -56,10 +54,17 @@ string GetFirstAvailableIp(string subnetAddress, string subnetCidr)
 ```
 
 Sample
+IPv4
 
 ```powershell
 Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIp @("199.10.1.0", "24")
 ```
+IPv6
+
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIp @("1212::3", "24")
+```
+
 
 # Change IpNode Status
 
@@ -134,6 +139,45 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnet @("10.10.1.0", "21")
 ```
+
+# Create new IPv6 subnet
+
+```csharp
+Creates Global IPv6 prefix and  subnet will be plaeced under the root folder in the IPAM group tree. Possible errors: overlapping with existing subnets.
+/// <summary>
+/// Create new IpV6 Subnet
+/// </summary>
+/// <param name="prefix">IPv6 subnet global prefix, like 2001:10:100</param>
+/// <param name="prefixName">IPv6 subnet global prefix name</param>
+/// <param name="isNewPrefix">Create new or use existing</param>
+/// <param name="subnetAddress">Subnet IpV6Address like : 2001:10:100:112::</param>
+/// <param name="rawCidr">Subnet CIDR</param>
+public void CreateIPv6Subnet(string prefix, string prefixName, bool isNewPrefix, string subnetAddress, string rawCidr)
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6Subnet @("2001:10:100","Test","false"," 2001:10:100:112::","48")
+```
+ 
+# Add DNS 'AAAA' record for IP address
+
+```csharp
+/// <summary>
+/// Add DNS AAAA for IP Address
+/// </summary>
+/// <param name="recordName">Dns Record Name</param>
+/// <param name="nodeIPv6Address">IpNode Address.</param>
+/// <param name="dnsIpAddress">DnsServer IpAddress.</param>
+/// <param name="dnsZoneName">DnsServer Zone neme</param>
+public string AddDnsAaaaRecord(string recordName, string nodeIPv6Address, string dnsIpAddress, string dnsZoneName)
+```
+ 
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.IPAddressManagement AddDnsAaaaRecord @("zzz", "0200:0200::3", "10.199.1.150", "iis.lab")
+```
  
 # Add DNS 'A' record for IP address
 
@@ -159,7 +203,6 @@ Invoke-SwisVerb $swis IPAM.IPAddressManagement AddDnsARecord @("zzz", "10.11.78.
 
 ```csharp
 /// <summary>
-/// IPAM 4.6
 /// Change DNS 'A' record for IP Address
 /// </summary>
 /// <param name="recordName">Dns Record Name</param>
@@ -180,7 +223,6 @@ Invoke-SwisVerb $swis IPAM.IPAddressManagement ChangeDnsARecord @("zzz.testZone.
 
 ```csharp
 /// <summary>
-/// IPAM 4.6
 /// Remove DNS 'A' record for IP Address
 /// </summary>
 /// <param name="recordName">Dns Record Name</param>
@@ -214,6 +256,45 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.IPAddressManagement AddDnsARecordWithPtr @("QQQ.TestZone.", "10.11.78.25", "10.199.7.82", "TestZone")
 ``` 
+ 
+# Add PTR record
+
+```csharp
+/// <summary>
+/// Create PTR record
+/// </summary>
+/// <param name="recordName">Dns Record Name</param>
+/// <param name="recordData">Dns Zone Name</param>
+/// <param name="dnsIpAddress">DnsServer IpAddress</param>
+/// <param name="dnsZoneName">DnsServer Zone name</param>
+/// <returns>Message about result status</returns>
+public string AddPtrRecord(string recordName, string recordData, string dnsIpAddress, string dnsZoneName)
+```
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.IPAddressManagement AddPtrRecord @("10.10.11.111", "roman.zone.", "10.199.1.149", "10.10.in-addr.arpa")
+```
+ 
+# Remove PTR record
+
+```csharp
+/// <summary>
+/// Removes PTR record
+/// </summary>
+/// <param name="recordName">Dns Record Name</param>
+/// <param name="dnsIpAddress">DnsServer IpAddress.</param>
+/// <param name="dnsZoneName">DnsServer Zone name</param>
+/// <param name="isRetryingDnsZoneSearch">Enables search into other dnsZones e.x. when we specify if record doesn't  exist in "10.10.10.in-addr.arpa" verb will check "10.10.in-addr.arpa" and "10.in-addr.arpa" </param>
+public string RemovePtrRecord(string recordName, string dnsIpAddress, string dnsZoneName, bool isRetryingDnsZoneSearch = false)
+```
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.IPAddressManagement RemovePtrRecord @("1.10.10.10.in-addr.arpa.","10.199.1.149", "10.10.10.in-addr.arpa")
+```
  
 # Add PTR To DNS 'A' record
 
@@ -388,7 +469,6 @@ Invoke-SwisVerb $swis IPAM.AttrDefine DeleteCustomProperty @('Custom_1')
 
 ```csharp
 /// <summary>
-/// IPAM 4.6
 /// Change DisableAutoScanning flag for a specific Group Node
 /// </summary>
 /// <param name="groupId">Group Node Id</param>
@@ -402,7 +482,7 @@ Sample
 Invoke-SwisVerb $swis IPAM.SubnetManagement ChangeDisableAutoScanning  @(102, "false")
 ```
 
-# CRUD operations for subnets
+# CRUD operations for IPAM.Subnet
 
 
 Available properties for changing:
@@ -419,11 +499,6 @@ Available properties for changing:
 | VLAN                     | string | undefined        |                 |                   |
 | Location                 | string | undefined        |                 |                   |
 | ScanInterval             | int    | 240              |                 |                   |
-| RetainUserData           | bool   | false            |                 |                   |
-| NeighborScanInterval     | int    | 240              |                 |                   |
-| NeighborScanAddress      | string | undefined        |                 |                   |
-| DisableNeighborScanning  | bool   | false            |                 |                   |
-| DisableAutoScanning      | bool   | false            |                 |                   |
 
 Sample
 
@@ -435,7 +510,7 @@ Update: Set-SwisObject $swis -Uri 'swis://localhost/Orion/Orion/IPAM.Subnet/Subn
 Create: New-SwisObject $swis -EntityType 'IPAM.Subnet' -Properties @{Address='10.199.252.1'; CIDR:24;}
 ```
  
-# CRUD operations for IP address
+# CRUD operations for IPAM.IpNode
 
 Available properties:
 
