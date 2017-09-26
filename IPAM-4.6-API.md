@@ -201,6 +201,25 @@ Sample
 Invoke-SwisVerb $swis IPAM.IPAddressManagement ChangeDnsAaaaRecord @("zzz", "0200:0200::3", "10.199.1.150", "iis.lab", "0100:0100::3")
 ```
  
+# Remove DNS 'AAAA' record for IP address
+
+```csharp
+/// <summary>
+/// Remove DNS A for IP Address
+/// </summary>
+/// <param name="recordName">Dns Record Name</param>
+/// <param name="nodeIPv4Address">IpNode Address.</param>
+/// <param name="dnsIpAddress">DnsServer IpAddress.</param>
+/// <param name="dnsZoneName">DnsServer Zone neme</param>
+public string RemoveDnsAaaaRecord(string recordName, string nodeIpV6Address, string dnsIpAddress, string dnsZoneName)
+```
+ 
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.IPAddressManagement RemoveDnsAaaaRecord @("zzz", "0200:0200::3", "10.199.1.150", "iis.lab")
+```
+ 
 # Add DNS 'A' record for IP address
 
 ```csharp
