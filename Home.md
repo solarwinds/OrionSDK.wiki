@@ -14,6 +14,7 @@ Topics:
   * [[NTA 4.0 Entity Model]]
 * Network Configuration Manager
   * [[NCM Config Transfer]]
+  * [[NCM Config Search]]
 * IP Address Manager
   * [[IPAM API]]
 
