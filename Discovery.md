@@ -57,7 +57,7 @@ The `<IpRanges>` element can contain multiple `<IpAddressRange>` elements. A ran
 
 The `<Subnets>` element can contain multiple `<AddressSubnet>` elements. The size of the subnet is specified using subnet mask syntax, not CIDR. So a /24 (class C) subnet would be 255.255.255.0, a /16 (class B) subnet would be 255.255.0.0, and so on. Scanning a /8 (class A) subnet is not recommended for performance reasons.
 
-The `<Credentials>` element can contain multiple `<SharedCredentialInfo>` elements. Each one must have a `<CredentialID>` value. The credential IDs are integers that can be found by querying the `Orion.Credential` entity. Currently there is no API for adding, changing, or removing credentials - to be used in discovery they must first be entered in the UI manually. The `<Order>` element in a `<SharedCredentialInfo>` indicates the order that credentials will be tested against each discovered node, in ascending order. The `<Order>` values do not need to be consecutive, but there must be no duplicates.
+The `<Credentials>` element can contain multiple `<SharedCredentialInfo>` elements. Each one must have a `<CredentialID>` value. The credential IDs are integers that can be found by querying the `Orion.Credential` entity. There is simple API for adding credentials ([[Credential management]]), changing or removing credentials is currently not supported in API. Adding, changing, or removing credentials can be done also in UI manually. The `<Order>` element in a `<SharedCredentialInfo>` indicates the order that credentials will be tested against each discovered node, in ascending order. The `<Order>` values do not need to be consecutive, but there must be no duplicates.
 
 ### Interfaces Plugin Configuration
 
