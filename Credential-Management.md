@@ -4,7 +4,7 @@ Various Orion processes ([[discovery]], polling) work with credentials that are 
 
 The Orion.Credential entity provides following verbs to create Orion credentials. Parameters are listed in C# syntax.
 
-### Create SNMPv1, v2 and v2c credentials
+### Create SNMP v1 and v2c credentials
 
 ```csharp
 public long CreateSNMPCredentials(
