@@ -42,8 +42,17 @@ To modify a custom property for nodes, call the `Orion.NodesCustomProperties.Mod
 2. `Description` - a description of the property to be shown in editing UI.
 3. `Size` - for string types, this is the maximum length of the values, in characters. Ignored for other types.
 4. `Values` - a list (in `string[]` format) of allowed values for this property. An empty or `null` list has the effect of allowing any value.
-5. `Usages` - optional. Defaults to all usages allowed.
+5. `Usages` - optional. Defaults to not changing the allowed usages of the existing property.
 6. `Mandatory` - optional. Defaults to `false`. If set to `true`, the Add Node wizard in the Orion web console will require that a value for this custom property be specified at node creation time.
 7. `Default` - optional. Defaults to `null`. If you provide a value, this will be the default value for new nodes.
 
-To add a value to the `Values` list for a property, you need to first query for the existing value list (`SELECT Value FROM Orion.CustomPropertyValues WHERE Table='NodesCustomProperties' AND Field='your-property-name'`), add the new value to that list, and then call `Orion.NodesCustomProperties.ModifyCustomProperty`.
+To add a value to the `Values` list for a property, you need to first query for the existing value list (`SELECT Value FROM Orion.CustomPropertyValues WHERE Table='NodesCustomProperties' AND Field='your-property-name'`), add the new value to that list, and then call `Orion.NodesCustomProperties.ModifyCustomProperty`. Like this:
+
+```powershell
+$swis = Connect-Swis -Hostname localhost -Username admin -Password ''
+$propertyName = 'FavoriteColor'
+$existingProperty = Get-SwisData $swis "SELECT Description, MaxLength FROM Orion.CustomProperty WHERE Table='NodesCustomProperties' AND Field=@property'" @{property=$propertyName}
+$values = Get-SwisData $swis "SELECT Value FROM Orion.CustomPropertyValues WHERE Table='NodesCustomProperties' AND Field=@property" @{property=$propertyName}
+$values += 'Purple'
+Invoke-SwisVerb $swis Orion.NodesCustomProperties ModifyCustomProperty @($propertyName, $existingProperty.Description, $existingProperty.MaxLength, [string[]]$values)
+```
