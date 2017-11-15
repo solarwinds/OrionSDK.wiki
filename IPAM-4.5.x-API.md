@@ -431,7 +431,7 @@ Available properties:
 | ResponseTime   | int                    | undefined     |                 | | 
 | Status         | string (IPNodeStatus)  | "Available"   |                 | IPNodeStatus values: "Used", "Available", "Reserved", "Transient", "Blocked" |
 | AllocPolicy    | string (IPAllocPolicy) | undefined     |                 | IPAllocPolicy values: "Static", "Dynamic" |
-| SkipScan       | bool                   | false         |                 |  | 
+| SkipScan       | bool                   | true          |                 |  | 
  
 Sample
 
