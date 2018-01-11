@@ -108,6 +108,25 @@ Sample
 Invoke-SwisVerb $swis IPAM.SubnetManagement ChangeIPStatus  @("199.10.1.1", "Used")
 ```
 
+# Change IpNode Status for specific VRF group
+
+```csharp
+/// <summary>
+/// Change IpNode Status into specific VRF group.
+/// </summary>
+/// <param name="ipAddress">IpNode Address. Like "199.10.1.1"</param>
+/// <param name="status">New Status value. Status values: "Used", "Available", "Reserved", "Transient", "Blocked"</param>
+/// <param name="vrfGroup">VRF group name</param>
+public void ChangeIpStatusForGroup(string ipAddress, string status, string vrfGroup)
+```
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement ChangeIPStatusForGroup  @("199.10.1.1", "Used", "VRF Group")
+```
+
+
 # IP address reservation
 
 When reservation time expires IP node status is set to available.
