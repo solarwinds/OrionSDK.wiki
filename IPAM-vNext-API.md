@@ -65,6 +65,31 @@ IPv6
 Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIp @("1212::3", "24")
 ```
 
+# Get first available IP Address for specific subnet in specific VRF group
+Method returns first available IP node for the existing subnet in the specific VRF group. Error will be returned if non-existing subnet will be specified. It doesn't change status of the returned node. 
+
+```csharp
+/// <summary>
+/// Get first available IP Address for specific subnet in a specific VRF group
+/// </summary>
+/// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1" or "0000:0000:0000:0000:0000:0000:0000:0000"</param>
+/// <param name="subnetCidr">Subnet CIDR.</param>
+/// <param name="vrfGroup">VRF group name</param>
+/// <returns>First Available IpAddress from Subnet</returns>
+public string GetFirstAvailableIpForGroup(string subnetAddress, string subnetCidr, string vrfGroup)
+```
+
+Sample
+IPv4
+
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIpForGroup @("199.10.1.0", "24", "VRF Group")
+```
+IPv6
+
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIp @("1212::3", "24", "VRF Group")
+```
 
 # Change IpNode Status
 
