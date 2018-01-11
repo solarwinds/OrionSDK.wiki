@@ -180,6 +180,28 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6Subnet @("2001:10:100","Test","false"," 2001:10:100:112::","48")
 ```
+
+# Create new IPv6 subnet for specific VRF group
+
+```csharp
+Creates Global IPv6 prefix and subnet will be placed in the root of VRF group tree. Possible errors: overlapping with existing subnets.
+/// <summary>
+/// Create new IpV6 Subnet for specific VRF group
+/// </summary>
+/// <param name="prefix">IPv6 subnet global prefix, like 2001:10:100</param>
+/// <param name="prefixName">IPv6 subnet global prefix name</param>
+/// <param name="isNewPrefix">Create new or use existing</param>
+/// <param name="subnetAddress">Subnet IpV6Address like : 2001:10:100:112::</param>
+/// <param name="rawCidr">Subnet CIDR</param>
+/// <param name="vrfGroup">VRF Group name</param>
+public void CreateIPv6SubnetForGroup(string prefix, string prefixName, bool isNewPrefix, string subnetAddress, string rawCidr, string vrfGroup)         
+```  
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6SubnetForGroup @("2001:10:100","Test","false"," 2001:10:100:112::","48", "VRF Group")
+```
  
 # Add DNS 'AAAA' record for IP address
 
