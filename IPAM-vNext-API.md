@@ -205,9 +205,9 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.SubnetManagement StartIpReservationForGroup @("199.10.1.0", "24", "VRF Group", "15")
   
-Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservation @("199.10.1.1", "Reserved", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservationForGroup @("199.10.1.1", "Reserved", "VRF Group")
  
-Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservation @("199.10.1.1", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservationForGroup @("199.10.1.1", "VRF Group")
 ```  
 
 # Create new subnet
