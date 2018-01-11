@@ -88,7 +88,7 @@ Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIpForGroup @("199.1
 IPv6
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIp @("1212::3", "24", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIpForGroup @("1212::3", "24", "VRF Group")
 ```
 
 # Change IpNode Status
