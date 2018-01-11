@@ -141,6 +141,25 @@ Sample
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnet @("10.10.1.0", "21")
 ```
 
+# Create new subnet for VRF group
+
+```csharp
+Created subnet will be placed in the root of VRF group tree. Possible errors: overlapping with existing subnets.
+/// <summary>
+/// Create new Subnet in specific VRF group
+/// </summary>
+/// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1"</param>
+/// <param name="rawCidr">Subnet CIDR</param>
+/// <param name="vrfGroup">VRF Group name</param>
+public void CreateSubnetForGroup(string subnetAddress, string rawCidr, string vrfGroup)
+```  
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGroup @("10.10.1.0", "21", "VRF Group")
+```
+
 # Create new IPv6 subnet
 
 ```csharp
