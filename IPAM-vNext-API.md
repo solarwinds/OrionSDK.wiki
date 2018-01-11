@@ -167,6 +167,49 @@ Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservation @("199.10.1.1", 
 Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservation @("199.10.1.1")
 ```  
 
+# IP address reservation for specific VRF group
+
+When reservation time expires IP node status is set to available.
+
+```csharp
+/// <summary>
+/// Start IpAddress Reservation if it exists into specific VRF group.
+/// </summary>
+/// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1"</param>
+/// <param name="subnetCidr">Subnet CIDR</param>
+/// <param name="vrfGroup">VRF group name</param>
+/// <param name="reservationTimeInMinutes">Reservation Time In Minutes. Default value is "10"</param>
+/// <returns>Reserved IpAddress</returns>
+public string StartIpReservationForGroup(string subnetAddress, string subnetCidr, string vrfGroup, int reservationTimeInMinutes = 10)
+  
+/// <summary>
+/// Finish IpAddress Reservation with specific status if it exists into specific VRF group.
+/// Call after 'StartIpReservation'
+/// </summary>
+/// <param name="ipAddress">IpAddress for Reservation. Like "199.10.1.1"</param>
+/// <param name="finalIpStatus">IpAddress Status. Possible status values: "Used", "Available", "Reserved", "Transient", "Blocked"</param>
+/// <param name="vrfGroup">VRF group name</param>
+public void FinishIpReservationForGroup(string ipAddress, string finalIpStatus, string vrfGroup)
+  
+/// <summary>
+/// Cancel IpAddress Reservation into specific VRF group.
+/// Call after 'StartIpReservation'
+/// </summary>
+/// <param name="reservedIpAddress">IpAddress for Reservation. Like "199.10.1.1"</param>
+/// <param name="vrfGroup">VRF group name</param>
+public void CancelIpReservationForGroup(string reservedIpAddress, string vrfGroup)
+```  
+
+Sample
+
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement StartIpReservationForGroup @("199.10.1.0", "24", "VRF Group", "15")
+  
+Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservation @("199.10.1.1", "Reserved", "VRF Group")
+ 
+Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservation @("199.10.1.1", "VRF Group")
+```  
+
 # Create new subnet
 
 ```csharp
