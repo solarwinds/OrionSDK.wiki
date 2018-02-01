@@ -1,9 +1,5 @@
 # SWIS REST/JSON Endpoint
 
-Starting with NPM 10.4, SWIS now supports a REST/JSON API in addition to the existing SOAP API. The operations supported by each API are identical: the six basic operations of Query, Invoke, Create, Read, Update, and Delete; and the data you can access through each API is the same. The difference is that the REST/JSON API avoids the complexities of XML and SOAP, though it gives up the ability to have a client wrapper generated from WSDL.
-
-Both APIs will be supported by the product indefinitely - the SOAP API is not deprecated or replaced by the REST API.
-
 The easiest way to explain the formats of the requests and responses for various operations with the REST endpoint is by illustration.
 
 ## REST Request and Response Formats
