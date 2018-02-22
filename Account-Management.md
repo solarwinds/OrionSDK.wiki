@@ -11,7 +11,7 @@ All operations except querying accounts require the `AllowAdmin` user right.
 
 # Querying accounts
 
-To list the accounts or find a particular account, query `Orion.Accounts`.
+To list the accounts or find a particular account, query [`Orion.Accounts`](http://solarwinds.github.io/OrionSDK/schema/Orion.Accounts.html).
 
 # Creating accounts
 
