@@ -217,3 +217,10 @@ void ResumeAlerts(string[] entityUris)
 ```
 
 `ResumeAlerts` ends alert suppression for the specified Uris.
+
+_PowerShell note_: `Invoke-SwisVerb` needs an array of the argument values. When there is only one argument and that argument itself is an array, as in `ResumeAlerts`, it is easy to hit a PowerShell pitfall where you think you are making an array containing one array of strings, but you actually just create an array of strings. Also, you may have values of type `PSObject` that look like strings when you need actual strings. To work around this, prefix a comma and explicitly cast the argument to type `string[]`. Like this:
+
+```powershell
+Invoke-SwisVerb -SwisConnection $swis -EntityName Orion.AlertSuppression -Verb ResumeAlerts `
+    -Arguments @( , [string[]] $uris )
+```
