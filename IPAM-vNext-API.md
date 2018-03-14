@@ -65,30 +65,30 @@ IPv6
 Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIp @("1212::3", "24")
 ```
 
-# Get first available IP Address for specific subnet in specific VRF group
-Method returns first available IP node for the existing subnet in the specific VRF group. Error will be returned if non-existing subnet will be specified. It doesn't change status of the returned node. 
+# Get first available IP Address for specific subnet in specific Hierarchy group
+Method returns first available IP node for the existing subnet in the specific Hierarchy group. Error will be returned if non-existing subnet will be specified. It doesn't change status of the returned node. 
 
 ```csharp
 /// <summary>
-/// Get first available IP Address for specific subnet in a specific VRF group
+/// Get first available IP Address for specific subnet in a specific Hierarchy group
 /// </summary>
 /// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1" or "0000:0000:0000:0000:0000:0000:0000:0000"</param>
 /// <param name="subnetCidr">Subnet CIDR.</param>
-/// <param name="vrfGroup">VRF group name</param>
+/// <param name="hierarchyGroup">Hierarchy group name</param>
 /// <returns>First Available IpAddress from Subnet</returns>
-public string GetFirstAvailableIpForGroup(string subnetAddress, string subnetCidr, string vrfGroup)
+public string GetFirstAvailableIpForGroup(string subnetAddress, string subnetCidr, string hierarchyGroup)
 ```
 
 Sample
 IPv4
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIpForGroup @("199.10.1.0", "24", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIpForGroup @("199.10.1.0", "24", "Hierarchy Group")
 ```
 IPv6
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIpForGroup @("1212::3", "24", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIpForGroup @("1212::3", "24", "Hierarchy Group")
 ```
 
 # Change IpNode Status
@@ -108,22 +108,22 @@ Sample
 Invoke-SwisVerb $swis IPAM.SubnetManagement ChangeIPStatus  @("199.10.1.1", "Used")
 ```
 
-# Change IpNode Status for specific VRF group
+# Change IpNode Status for specific Hierarchy group
 
 ```csharp
 /// <summary>
-/// Change IpNode Status into specific VRF group.
+/// Change IpNode Status into specific Hierarchy group.
 /// </summary>
 /// <param name="ipAddress">IpNode Address. Like "199.10.1.1"</param>
 /// <param name="status">New Status value. Status values: "Used", "Available", "Reserved", "Transient", "Blocked"</param>
-/// <param name="vrfGroup">VRF group name</param>
-public void ChangeIpStatusForGroup(string ipAddress, string status, string vrfGroup)
+/// <param name="hierarchyGroup">Hierarchy group name</param>
+public void ChangeIpStatusForGroup(string ipAddress, string status, string hierarchyGroup)
 ```
 
 Sample
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement ChangeIPStatusForGroup  @("199.10.1.1", "Used", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement ChangeIPStatusForGroup  @("199.10.1.1", "Used", "Hierarchy Group")
 ```
 
 
@@ -167,47 +167,47 @@ Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservation @("199.10.1.1", 
 Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservation @("199.10.1.1")
 ```  
 
-# IP address reservation for specific VRF group
+# IP address reservation for specific Hierarchy group
 
 When reservation time expires IP node status is set to available.
 
 ```csharp
 /// <summary>
-/// Start IpAddress Reservation if it exists into specific VRF group.
+/// Start IpAddress Reservation if it exists into specific Hierarchy group.
 /// </summary>
 /// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1"</param>
 /// <param name="subnetCidr">Subnet CIDR</param>
-/// <param name="vrfGroup">VRF group name</param>
+/// <param name="hierarchyGroup">Hierarchy group name</param>
 /// <param name="reservationTimeInMinutes">Reservation Time In Minutes. Default value is "10"</param>
 /// <returns>Reserved IpAddress</returns>
-public string StartIpReservationForGroup(string subnetAddress, string subnetCidr, string vrfGroup, int reservationTimeInMinutes = 10)
+public string StartIpReservationForGroup(string subnetAddress, string subnetCidr, string hierarchyGroup, int reservationTimeInMinutes = 10)
   
 /// <summary>
-/// Finish IpAddress Reservation with specific status if it exists into specific VRF group.
+/// Finish IpAddress Reservation with specific status if it exists into specific Hierarchy group.
 /// Call after 'StartIpReservation'
 /// </summary>
 /// <param name="ipAddress">IpAddress for Reservation. Like "199.10.1.1"</param>
 /// <param name="finalIpStatus">IpAddress Status. Possible status values: "Used", "Available", "Reserved", "Transient", "Blocked"</param>
-/// <param name="vrfGroup">VRF group name</param>
-public void FinishIpReservationForGroup(string ipAddress, string finalIpStatus, string vrfGroup)
+/// <param name="hierarchyGroup">Hierarchy group name</param>
+public void FinishIpReservationForGroup(string ipAddress, string finalIpStatus, string hierarchyGroup)
   
 /// <summary>
-/// Cancel IpAddress Reservation into specific VRF group.
+/// Cancel IpAddress Reservation into specific Hierarchy group.
 /// Call after 'StartIpReservation'
 /// </summary>
 /// <param name="reservedIpAddress">IpAddress for Reservation. Like "199.10.1.1"</param>
-/// <param name="vrfGroup">VRF group name</param>
-public void CancelIpReservationForGroup(string reservedIpAddress, string vrfGroup)
+/// <param name="hierarchyGroup">Hierarchy group name</param>
+public void CancelIpReservationForGroup(string reservedIpAddress, string hierarchyGroup)
 ```  
 
 Sample
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement StartIpReservationForGroup @("199.10.1.0", "24", "VRF Group", "15")
+Invoke-SwisVerb $swis IPAM.SubnetManagement StartIpReservationForGroup @("199.10.1.0", "24", "Hierarchy Group", "15")
   
-Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservationForGroup @("199.10.1.1", "Reserved", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservationForGroup @("199.10.1.1", "Reserved", "Hierarchy Group")
  
-Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservationForGroup @("199.10.1.1", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservationForGroup @("199.10.1.1", "Hierarchy Group")
 ```  
 
 # Create new subnet
@@ -228,23 +228,23 @@ Sample
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnet @("10.10.1.0", "21")
 ```
 
-# Create new subnet for VRF group
+# Create new subnet for Hierarchy group
 
 ```csharp
-Created subnet will be placed in the root of VRF group tree. Possible errors: overlapping with existing subnets.
+Created subnet will be placed in the root of Hierarchy group tree. Possible errors: overlapping with existing subnets.
 /// <summary>
-/// Create new Subnet in specific VRF group
+/// Create new Subnet in specific Hierarchy group
 /// </summary>
 /// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1"</param>
 /// <param name="rawCidr">Subnet CIDR</param>
-/// <param name="vrfGroup">VRF Group name</param>
-public void CreateSubnetForGroup(string subnetAddress, string rawCidr, string vrfGroup)
+/// <param name="hierarchyGroup">Hierarchy Group name</param>
+public void CreateSubnetForGroup(string subnetAddress, string rawCidr, string hierarchyGroup)
 ```  
 
 Sample
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGroup @("10.10.1.0", "21", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGroup @("10.10.1.0", "21", "Hierarchy Group")
 ```
 
 # Create new IPv6 subnet
@@ -268,26 +268,26 @@ Sample
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6Subnet @("2001:10:100","Test","false"," 2001:10:100:112::","48")
 ```
 
-# Create new IPv6 subnet for specific VRF group
+# Create new IPv6 subnet for specific Hierarchy group
 
 ```csharp
-Creates Global IPv6 prefix and subnet will be placed in the root of VRF group tree. Possible errors: overlapping with existing subnets.
+Creates Global IPv6 prefix and subnet will be placed in the root of Hierarchy group tree. Possible errors: overlapping with existing subnets.
 /// <summary>
-/// Create new IpV6 Subnet for specific VRF group
+/// Create new IpV6 Subnet for specific Hierarchy group
 /// </summary>
 /// <param name="prefix">IPv6 subnet global prefix, like 2001:10:100</param>
 /// <param name="prefixName">IPv6 subnet global prefix name</param>
 /// <param name="isNewPrefix">Create new or use existing</param>
 /// <param name="subnetAddress">Subnet IpV6Address like : 2001:10:100:112::</param>
 /// <param name="rawCidr">Subnet CIDR</param>
-/// <param name="vrfGroup">VRF Group name</param>
-public void CreateIPv6SubnetForGroup(string prefix, string prefixName, bool isNewPrefix, string subnetAddress, string rawCidr, string vrfGroup)         
+/// <param name="hierarchyGroup">Hierarchy Group name</param>
+public void CreateIPv6SubnetForGroup(string prefix, string prefixName, bool isNewPrefix, string subnetAddress, string rawCidr, string hierarchyGroup)         
 ```  
 
 Sample
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6SubnetForGroup @("2001:10:100","Test","false"," 2001:10:100:112::","48", "VRF Group")
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6SubnetForGroup @("2001:10:100","Test","false"," 2001:10:100:112::","48", "Hierarchy Group")
 ```
  
 # Add DNS 'AAAA' record for IP address
