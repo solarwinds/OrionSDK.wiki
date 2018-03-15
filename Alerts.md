@@ -34,6 +34,10 @@ To append a note without acknowledging the alert, pass the AlertObjectID values 
 
 ### Verb: Unacknowledge
 
+```csharp
+bool Unacknowledge(int[] alertObjectIds)
+```
+
 To clear the acknowledgement of alerts, pass their AlertObjectID values to `Orion.AlertActive.Unacknowledge`. The alerts will no longer be acknowledged. It will return success or failure as a boolean.
 
 
