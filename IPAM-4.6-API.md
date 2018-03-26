@@ -159,7 +159,7 @@ public void CreateIPv6Subnet(string prefix, string prefixName, bool isNewPrefix,
 Sample
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6Subnet @("2001:10:100","Test","false"," 2001:10:100:112::","48")
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6Subnet @("2001:10:100","Test","false","2001:10:100:112::","48")
 ```
  
 # Add DNS 'AAAA' record for IP address
