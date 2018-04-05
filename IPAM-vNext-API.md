@@ -662,7 +662,7 @@ Available properties for changing:
 | ParentId                 | int    | 0                |                 |                   |
 | Address                  | string |                  | required        | must not be blank |
 | AddressMask              | string |                  |                 | [Non editable]    |
-| CIDR                     | int    |                  | required        | For IpV4 Address CIDR must be greater than 21 and less than or equal to 32. must not be blank|                  |
+| CIDR                     | int    |                  | required        | [Non editable] For IpV4 Address CIDR must be greater than 21 and less than or equal to 32. must not be blank|                  |
 | FriendlyName             | string | 'Address'/'CIDR' |                 | must not be blank |
 | Comments                 | string | undefined        |                 |                   |
 | VLAN                     | string | undefined        |                 |                   |
