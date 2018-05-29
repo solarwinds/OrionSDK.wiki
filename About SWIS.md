@@ -22,6 +22,14 @@ SWIS ultimately satisfies most queries by fetching data from the database, but t
 
 By adding object-oriented features to the relational data model, SWIS allows for tools to operate at a higher level of abstraction. Tools can query SWIS to find out what data is available and to tell which entities correspond to managed objects (like nodes, interfaces, and applications) and which entities contain statistical information. SolarWinds uses this capability to build Network Atlas, which allows users to put any kind of managed object on a map, not just specific types.
 
+## Entity Inheritance Hierarchy
+
+SWIS entity types are arranged in an inheritance hierarchy or tree: each entity type has a parent entity type except the root type, `System.Entity`.
+
+Properties declared on parent entity types are inherited by the child entity types. For example, `System.Entity` defines a `DisplayName` property. Because all other entity types ultimately have `System.Entity` as a parent/ancestor type, all entities have a `DisplayName` property.
+
+If you write a query against a base entity type, data from all entity types that have that base entity type as an ancestor will be returned. So `SELECT TOP 10 DisplayName FROM System.ManagedEntity ORDER BY DisplayName` would return the first 10 display names (alphabetically) across all managed entity types (nodes, interfaces, applications, groups, etc.).
+
 ## Manipulating Data Using the Invoke Interface
 
 The SWIS query interface is read-only and cannot be used to insert, update, or delete data. SWIS provides an Invoke interface for users to make changes to Orion. Some entity types define verbs that can be called through this interface. For example, `Orion.AlertActive` defines an `Acknowledge` verb that users can use to mark alerts as acknowledged. Because this goes through SWIS, the `Acknowledge` verb can securely validate that the current user has permission to acknowledge alerts and can record the name of the user doing the acknowledging and the corresponding timestamp.
