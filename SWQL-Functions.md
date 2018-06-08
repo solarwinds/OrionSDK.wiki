@@ -72,6 +72,7 @@ Aggregate functions operate on a whole group of values at once. If a `GROUP BY` 
 * `Concat(a, b, c, ...)` - Takes one or more arguments and returns a single string that is the concatenation of the values of the arguments.
 * `EscapeSWISUriValue(a)` - Returns `a` with certain characters escaped. Intended for internal use only.
 * `Length(s)` - Returns the length of string `s`.
+* `CharIndex(toFind, toSearch [, start])` - Returns the position at which `toFind` occurs within `toSearch` (starting at position `start`, if provided) or zero if `toFind` is not found.
 * `SubString(s, start, length)` - Returns a substring of `length` characters starting at position `start` (the first character is position 1).
 * `Replace(expression, pattern, replacement)` - Replaces all occurrences of a specified string (`pattern`) value in `expression` with another string value (`replacement`). Supported since Orion Platform 2017.3 (NPM 12.2) and later.
 * `ToLower(a)` - Converts `a` to all lowercase.
