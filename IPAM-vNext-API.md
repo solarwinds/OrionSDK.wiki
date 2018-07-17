@@ -596,25 +596,6 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.AttrDefine UpdateCustomProperty @('Custom_2','description',10,'','false','false')
 ```
- 
-# Reorder custom property
-
-```csharp
-/// <summary>
-/// Resequence Custom Property (IPAM.AttrDefine entity)
-/// </summary>
-/// <param name="propertyName">Property name to Resequence</param>
-/// <param name="moveUp">Resequence operation {Up or Down}. True=Up; False=Down</param>
-/// <returns>Operation result. True='Operation was successful', False='Operation failed'</returns>
-bool ResequenceCustomProperty(string propertyName, bool moveUp)
-```
-
-Sample
-
-```powershell
-Invoke-SwisVerb $swis IPAM.AttrDefine ResequenceCustomProperty @('Custom_2','false')
-```
-
 # Delete Custom Property
 
 ```csharp
