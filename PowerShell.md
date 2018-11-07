@@ -36,9 +36,9 @@ $creds = Get-Credential  # display a window asking for credentials
 $swis = Connect-Swis -Credential $creds -Hostname localhost  # create a SWIS connection object
 ```
 
-#### Connecting to Virtualization Manager
+#### Connecting to the Legacy Virtualization Manager appliance
 
-SolarWinds Virtualization Manager also supports SWIS. You can connect to it using `Connect-Swis`, but the options needed are different. Use this command line:
+Installations utilizing the legacy SolarWinds Virtualization Manager appliance also support SWIS. You can connect to the appliance using `Connect-Swis`, but the options needed are different. Use this command line:
 
 ```powershell
 $hostname = 'vmanserver'
