@@ -37,8 +37,12 @@ $CorePluginConfigurationContext = ([xml]"
     </Subnets>
     <Credentials>
         <SharedCredentialInfo>
-            <CredentialID>$credentialid</CredentialID>
+            <CredentialID>$credentialid1</CredentialID>
             <Order>1</Order>
+        </SharedCredentialInfo>
+        <SharedCredentialInfo>
+            <CredentialID>$credentialid2</CredentialID>
+            <Order>2</Order>
         </SharedCredentialInfo>
     </Credentials>
     <WmiRetriesCount>1</WmiRetriesCount>
