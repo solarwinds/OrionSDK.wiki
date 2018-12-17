@@ -18,8 +18,11 @@ FROM Orion.OLM.LogEntry as logEntry
 WHERE DateTime >= @startDate AND DateTime <= @endDate
 "@
 
-Get-SwisData -SwisConnection $swis -Query $query -Parameters @{startDate = $startDate;endDate = $endDate} | 
-    Export-Csv -Path "LMExport.csv" -NoTypeInformation
+Get-SwisData `
+    -SwisConnection $swis `
+    -Query $query `
+    -Parameters @{startDate = $startDate;endDate = $endDate} | 
+        Export-Csv -Path "LMExport.csv" -NoTypeInformation
 ```
 It is important to specify at least a date range (in UTC) to limit the amount of data to search.
 
