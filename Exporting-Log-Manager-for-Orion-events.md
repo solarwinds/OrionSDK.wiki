@@ -24,7 +24,7 @@ Get-SwisData `
     -Parameters @{startDate = $startDate;endDate = $endDate} | 
         Export-Csv -Path "LMExport.csv" -NoTypeInformation
 ```
-It is important to specify at least a date range (in UTC) to limit the amount of data to search.
+It is important to specify at least a date range (in UTC) to limit the amount of data to search. The SWQL Date/time functions are supported when specifying date values.
 
 To search for a specific type of event, the following additional constraint can be added to the where clause
 ```powershell
@@ -33,4 +33,3 @@ AND logEntry.LogType.Type = @sourceType
 The value to pass for sourceType can be one of 
 * Syslog
 * Traps
-* WindowsEvents
