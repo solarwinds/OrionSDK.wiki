@@ -17,6 +17,8 @@ Topics:
   * [[NCM Config Search]]
 * IP Address Manager
   * [[IPAM API]]
+* Log Manager for Orion
+  * [Exporting log events](Exporting-Log-Manager-for-Orion-events)
 
 [[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
 
