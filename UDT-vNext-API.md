@@ -25,10 +25,14 @@
 Only IsMonitored property is allowed to be updated
 Sample
 
-` Set-SwisObject $swis -Uri 'swis://localhost/Orion/Orion.Nodes/NodeID={node_id_here}/Ports/PortID={port_id_here}'  -Properties @{IsMonitored=0;} `
+```powershell
+Set-SwisObject $swis -Uri 'swis://localhost/Orion/Orion.Nodes/NodeID={node_id_here}/Ports/PortID={port_id_here}'  -Properties @{IsMonitored=0;}
+```
 
 # Delete UDT Port
 
 Sample
 
-` Remove-SwisObject $swis -Uri 'swis://indulge.softservecom.com/Orion/Orion.Nodes/NodeID={node_id_here}/Ports/PortID={port_id_here}' `
+```powershell
+Remove-SwisObject $swis -Uri 'swis://indulge.softservecom.com/Orion/Orion.Nodes/NodeID={node_id_here}/Ports/PortID={port_id_here}'
+```
