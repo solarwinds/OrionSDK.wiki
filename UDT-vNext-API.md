@@ -34,5 +34,5 @@ Set-SwisObject $swis -Uri 'swis://localhost/Orion/Orion.Nodes/NodeID={node_id_he
 Sample
 
 ```powershell
-Remove-SwisObject $swis -Uri 'swis://indulge.softservecom.com/Orion/Orion.Nodes/NodeID={node_id_here}/Ports/PortID={port_id_here}'
+Remove-SwisObject $swis -Uri 'swis://localhost/Orion/Orion.Nodes/NodeID={node_id_here}/Ports/PortID={port_id_here}'
 ```
