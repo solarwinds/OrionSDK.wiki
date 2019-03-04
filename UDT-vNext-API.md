@@ -17,7 +17,6 @@
 | AdministrativeStatus | int    | no       | 0       | Allowed values:<br> 0 - Unknown  <br> 1 - Up <br> 2 - Down <br> 3 - Testing | 
 | IgnorePortRules      | bool   | no       | false   |   | 
 | Flag                 | int    | no       | 0       |   | 
-| IsMissing            | bool   | no       | false   |   | 
 | IsExcluded           | bool   | no       | false   |   | 
 
 # Updated UDT Port
