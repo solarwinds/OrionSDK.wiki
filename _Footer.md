@@ -1,4 +1,4 @@
-`<div class="footer container-lg width-full p-responsive" role="contentinfo">
+<div class="footer container-lg width-full p-responsive" role="contentinfo">
   <div class="position-relative d-flex flex-row-reverse flex-lg-row flex-wrap flex-lg-nowrap flex-justify-center flex-lg-justify-between pt-6 pb-2 mt-6 f6 text-gray border-top border-gray-light ">
     <ul class="list-style-none d-flex flex-wrap col-12 col-lg-5 flex-justify-center flex-lg-justify-between mb-2 mb-lg-0">
       <li class="mr-3 mr-lg-0">© 2019 <span title="0.56122s from unicorn-6488b995bc-94zs4">GitHub</span>, Inc.</li>
@@ -24,4 +24,4 @@
   <div class="d-flex flex-justify-center pb-6">
     <span class="f6 text-gray-light"></span>
   </div>
-</div>`
+</div>
