@@ -24,7 +24,7 @@ Arguments:
 * Hostname (optional, defaults to `localhost`)
 * V2 (optional, opens a connection to SWISv2 instead of default SWISv3)
 * An authentication option. One of:
-	* Credential (a PSCredential object)
+	* Credential (a PSCredential object, see [Get-Credential](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-credential?view=powershell-6) for details)
 	* Username and Password (strings)
 	* Trusted (uses the current Windows token for authentication)
 	* Certificate (uses the local Orion server certificate. This will only work when running `SwisPowerShell` on an Orion server)
