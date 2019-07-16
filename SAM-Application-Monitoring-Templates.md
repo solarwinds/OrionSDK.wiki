@@ -33,4 +33,4 @@ In order to change the name of a template, you need Uri of the template and then
 ## How to delete Application Monitoring Template
 `DeleteTemplate` verb can be used to delete a template of given id.
 
-    $result = Invoke-SwisVerb -swis $swis Orion.Apm.ApplicationTemplate DeleteTemplate @($templateId)
+    Invoke-SwisVerb -swis $swis Orion.Apm.ApplicationTemplate DeleteTemplate @($templateId)
