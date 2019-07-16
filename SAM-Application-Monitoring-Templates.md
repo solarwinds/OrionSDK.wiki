@@ -29,9 +29,9 @@ Similarly, when you know the id of a template, you can export it to a file. The 
     $exportedTemplate | Out-File ".\MyTemplate.apm-template"
 
 ## How to change the name of a template
-In order to change the name of a template, you need Uri of the template and then call `Set-SwisObject`. Uri can be constructed as in the example below (replace hostname with your Orion name) or found by selecting `Uri` column of `ApplicationTemplate` entity. 
+In order to change the name of a template, you need Uri of the template and then call `Set-SwisObject`. Uri can be constructed as in the example below (replace hostname with your Orion name) or found by selecting `Uri` column of `ApplicationTemplate` entity (see the example above). 
 
-    $uri = "swis://<hostname>/Orion/Orion.APM.ApplicationTemplate/ApplicationTemplateID=1"
+    $uri = "swis://<hostname>/Orion/Orion.APM.ApplicationTemplate/ApplicationTemplateID=$templateId"
     $properties = @{
         Name="My new template";
     }
