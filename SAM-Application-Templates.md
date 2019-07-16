@@ -1,0 +1,12 @@
+# Application Templates
+SolarWinds Server and Application Monitor (SAM) includes a number of Application Monitoring Templates. Templates can be exported and imported to/from a file.
+
+# How to import Application Template
+Orion SDK has `ImportTemplate` verb on `Orion.APM.ApplicationTemplate` entity which allows for automation of the process of importing Application Monitoring Templates to SAM.
+
+    # Load the template to a variable
+    $template = (Get-Content -Path ".\MyTemplate.apm-template" | Out-String)
+    # Import template
+    $result = Invoke-SwisVerb -Swis $swis Orion.APM.ApplicationTemplate ImportTemplate @($template)
+    $importedId = $result.InnerText
+    Write-Host "Imported template Id: $importedId"
