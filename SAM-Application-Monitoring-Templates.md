@@ -1,5 +1,5 @@
 # Application Monitoring Templates
-SolarWinds Server and Application Monitor (SAM) includes a number of Application Monitoring Templates. Templates can be exported and imported to/from a file and customized.
+SolarWinds Server and Application Monitor (SAM) includes a number of Application Monitoring Templates. Template, once assigned to a node creates an Application Monitor. A template can be customized as well as exported and imported to/from a file. Application Monitoring Template is composed of one or more Component Templates.
 
 ## How to list templates
 In order to list currently existing Application Monitoring Template, use `SELECT ... FROM Orion.APM.ApplicationTemplate` query. See [Orion.APM.ApplicationTemplate Schema Reference](http://solarwinds.github.io/OrionSDK/schema/Orion.APM.ApplicationTemplate.html#properties) for all the available properties.
