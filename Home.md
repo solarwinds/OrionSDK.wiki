@@ -25,6 +25,8 @@ The **Orion SDK** is open source software that makes it easier for system admini
   * [[IPAM API]]
 * Log Manager for Orion
   * [Exporting log events](Exporting-Log-Manager-for-Orion-events)
+* Server and Application Monitor
+   * [[SAM Application Monitoring Templates]]
 
 [[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
 
