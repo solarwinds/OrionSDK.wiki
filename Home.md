@@ -23,7 +23,7 @@ The **Orion SDK** is open source software that makes it easier for system admini
   * [[NCM Config Search]]
 * IP Address Manager
   * [[IPAM API]]
-* Log Manager for Orion
+* Log Analyzer (formerly known as Log Manager for Orion)
   * [Exporting log events](Exporting-Log-Manager-for-Orion-events)
 * Server and Application Monitor
    * [[SAM Application Monitoring Templates]]
