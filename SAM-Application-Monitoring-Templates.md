@@ -49,3 +49,12 @@ The following snippet prints a list of all the component templates of a given ap
     $componentTemplates = Get-SwisData -SwisConnection $swis -Query "SELECT ID, Name, ComponentType, IsDisabled, Uri FROM Orion.APM.ComponentTemplate WHERE ApplicationTemplateID = @applicationTemplateId" @{ applicationTemplateId = $applicationTemplateId }
     $componentTemplates | ForEach-Object { Write-Host "ID:" $_.ID; Write-Host "Name: " $_.Name; Write-Host "IsDisabled: " $_.IsDisabled; Write-Host "Uri: " $_.Uri; Write-Host }
 
+## How to enable or disable a component template
+Similarly to how we changed the name of an application template in the example above, we can change component template properties. In order to enable or disable a component, we need to change `IsDisabled` property, e.g.:
+
+    $uri = "swis://<hostname>/Orion/Orion.APM.ComponentTemplate/ID=$componentTemplateId"
+    $properties = @{
+        IsDisabled="True";
+    }
+    Set-SwisObject $swis -Uri $uri -Properties $properties
+
