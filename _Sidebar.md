@@ -15,7 +15,8 @@
   * [[NCM Config Search]]
 * IP Address Manager
   * [[IPAM API]]
+* Server & Application Monitor 
+  * [[SAM Application Monitoring Templates]]
 * Log Analyzer
   * [Exporting log events](Exporting-Log-Manager-for-Orion-events)
-* Server & Application Monitor 
 * [[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
