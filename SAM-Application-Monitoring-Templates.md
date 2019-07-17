@@ -29,9 +29,9 @@ Similarly, when you know the id of an application template, you can export it to
     $exportedTemplate | Out-File ".\MyTemplate.apm-template"
 
 ## How to change the name of an application template
-In order to change the name of an application template, you need Uri of the application template and then call `Set-SwisObject`. Uri can be constructed as in the example below (replace hostname with your Orion name) or found by selecting `Uri` column of `ApplicationTemplate` entity (see the example above). 
+In order to change the name of an application template, you need Uri of the application template and then call `Set-SwisObject`. Uri can be constructed as in the example below or found by selecting `Uri` column of `ApplicationTemplate` entity (see the example above). 
 
-    $uri = "swis://<hostname>/Orion/Orion.APM.ApplicationTemplate/ApplicationTemplateID=$templateId"
+    $uri = "swis://$hostname/Orion/Orion.APM.ApplicationTemplate/ApplicationTemplateID=$templateId"
     $properties = @{
         Name="My new template";
     }
@@ -52,7 +52,7 @@ The following snippet prints a list of all the component templates of a given ap
 ## How to enable or disable a component template
 Similarly to how we changed the name of an application template in the example above, we can change component template properties. In order to enable or disable a component, we need to change `IsDisabled` property, e.g.:
 
-    $uri = "swis://<hostname>/Orion/Orion.APM.ComponentTemplate/ID=$componentTemplateId"
+    $uri = "swis://$hostname/Orion/Orion.APM.ComponentTemplate/ID=$componentTemplateId"
     $properties = @{
         IsDisabled="True";
     }
@@ -61,7 +61,14 @@ Similarly to how we changed the name of an application template in the example a
 ## How to list component template settings
 Component Templates are configured by settings, which are key-value pairs. Knowing id of a component template `$componentTemplateId`, you can list the settings by running:
 
-    $componentTemplateSettings = Get-SwisData -SwisConnection $swis -Query "SELECT Key, Value, ValueType, Required FROM Orion.APM.ComponentTemplateSetting WHERE ComponentTemplateID = @componentTemplateId" @{ componentTemplateId = $componentTemplateId }
-    $componentTemplateSettings | ForEach-Object { Write-Host "Key:" $_.Key; Write-Host "Value: " $_.Value; Write-Host "ValueType: " $_.ValueType; Write-Host "Required: " $_.Required; Write-Host }
+    $componentTemplateSettings = Get-SwisData -SwisConnection $swis -Query "SELECT Key, Value, ValueType, Required, Uri FROM Orion.APM.ComponentTemplateSetting WHERE ComponentTemplateID = @componentTemplateId" @{ componentTemplateId = $componentTemplateId }
+    $componentTemplateSettings | ForEach-Object { Write-Host "Key:" $_.Key; Write-Host "Value: " $_.Value; Write-Host "ValueType: " $_.ValueType; Write-Host "Required: " $_.Required; Write-Host "Uri: " $_.Uri; Write-Host }
 
+## How to change the setting of a component template
+Knowing id of a component template (`$componentTemplateId`) and a key of the setting (`$key`), you can set a new value (`$value`).
 
+    $uri = "swis://$hostname/Orion/Orion.APM.ComponentTemplateSetting/ComponentTemplateID=$componentTemplateId,Key=`"$key`""
+    $properties = @{
+        Value=$value;
+    }
+    Set-SwisObject $swis -Uri $uri -Properties $properties
