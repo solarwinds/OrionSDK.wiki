@@ -60,13 +60,13 @@ Similarly to how we changed the name of an application template in the example a
     Set-SwisObject $swis -Uri $uri -Properties $properties
 
 ## How to list component template settings
-Component Templates are configured by settings, which are key-value pairs. Knowing id of a component template `$componentTemplateId`, you can list the settings by running:
+Component Templates are configured by settings, which are key-value pairs. Knowing the ID of a component template `$componentTemplateId`, you can list the settings by running:
 
     $componentTemplateSettings = Get-SwisData -SwisConnection $swis -Query "SELECT Key, Value, ValueType, Required, Uri FROM Orion.APM.ComponentTemplateSetting WHERE ComponentTemplateID = @componentTemplateId" @{ componentTemplateId = $componentTemplateId }
     $componentTemplateSettings | ForEach-Object { Write-Host "Key:" $_.Key; Write-Host "Value: " $_.Value; Write-Host "ValueType: " $_.ValueType; Write-Host "Required: " $_.Required; Write-Host "Uri: " $_.Uri; Write-Host }
 
 ## How to change the setting of a component template
-Knowing id of a component template (`$componentTemplateId`) and a key of the setting (`$key`), you can set a new value (`$value`).
+Knowing the ID of a component template (`$componentTemplateId`) and a key of the setting (`$key`), you can set a new value (`$value`).
 
     $uri = "swis://$hostname/Orion/Orion.APM.ComponentTemplateSetting/ComponentTemplateID=$componentTemplateId,Key=`"$key`""
     $properties = @{
