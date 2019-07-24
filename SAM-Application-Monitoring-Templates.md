@@ -2,15 +2,15 @@
 In [Server and Application Monitor (SAM)](https://www.solarwinds.com/server-application-monitor), an application is a collection of component monitors inherited from a template when you assign the template to a node. SAM includes over 250 out-of-the-box application monitor templates and access to a rich repository of templates shared by other SAM customers in our online IT community, [THWACK](https://thwack.solarwinds.com/community/systems-management/server-and-application-monitor-sam/content?filterID=contentstatus%5Bpublished%5D~objecttype~objecttype%5Bdocument%5D). 
 A template can be [customized](https://documentation.solarwinds.com/en/Success_Center/SAM/Content/SAM-Custom-Template-Guide-intro.htm), exported and imported to/from a file. To learn more about the application/template relationship, see [Manage SAM templates and component monitors](https://documentation.solarwinds.com/en/Success_Center/SAM/Content/SAM-Using-Application-Monitor-Templates-sw1115.htm). For details about individual templates, see the [SAM Template reference](https://documentation.solarwinds.com/en/Success_Center/SAM/Content/SAM-Template-Reference-intro.htm)
 
-## How to list application templates
-In order to list currently existing Application Monitoring Templates, use `SELECT ... FROM Orion.APM.ApplicationTemplate` query. See [Orion.APM.ApplicationTemplate Schema Reference](http://solarwinds.github.io/OrionSDK/schema/Orion.APM.ApplicationTemplate.html#properties) for all the available properties.
-The following snippet prints a list of all the templates to the console:
+## How to list application monitoring templates
+To list currently existing templates in your environment, use `SELECT ... FROM Orion.APM.ApplicationTemplate` query. See [Orion.APM.ApplicationTemplate Schema Reference](http://solarwinds.github.io/OrionSDK/schema/Orion.APM.ApplicationTemplate.html#properties) for all the available properties.
+The following snippet generates a list of all the templates, as displayed in the PowerShell console:
 
     $applicationTemplates = Get-SwisData -SwisConnection $swis -Query "SELECT ApplicationTemplateID, Name, Uri FROM Orion.APM.ApplicationTemplate"
     $applicationTemplates | ForEach-Object { Write-Host "ID:" $_.ApplicationTemplateID; Write-Host "Name: " $_.Name; Write-Host "Uri: " $_.Uri; Write-Host }
 
-## How to import an application template
-Orion SDK has `ImportTemplate` verb on `Orion.APM.ApplicationTemplate` entity which allows for automation of the process of importing Application Monitoring Templates to SAM. For example, in order to import a template from `MyTemplate.apm-template` file invoke the following PowerShell code:
+## How to import an application monitoring template
+The Orion SDK includes an `ImportTemplate` verb on the `Orion.APM.ApplicationTemplate` entity that you can use to automate the importing of templates into SAM. For example, to import a template from a `MyTemplate.apm-template` file, invoke the following PowerShell code:
 
     # Load the template to a variable
     $applicationTemplate = (Get-Content -Path ".\MyTemplate.apm-template" | Out-String)
