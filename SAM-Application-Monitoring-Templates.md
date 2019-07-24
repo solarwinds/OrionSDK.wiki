@@ -3,7 +3,7 @@ In [Server and Application Monitor (SAM)](https://www.solarwinds.com/server-appl
 A template can be [customized](https://documentation.solarwinds.com/en/Success_Center/SAM/Content/SAM-Custom-Template-Guide-intro.htm), exported and imported to/from a file. To learn more about the application/template relationship, see [Manage SAM templates and component monitors](https://documentation.solarwinds.com/en/Success_Center/SAM/Content/SAM-Using-Application-Monitor-Templates-sw1115.htm). For details about individual templates, see the [SAM Template reference](https://documentation.solarwinds.com/en/Success_Center/SAM/Content/SAM-Template-Reference-intro.htm)
 
 ## How to list application monitoring templates
-To list currently existing templates in your environment, use `SELECT ... FROM Orion.APM.ApplicationTemplate` query. See [Orion.APM.ApplicationTemplate Schema Reference](http://solarwinds.github.io/OrionSDK/schema/Orion.APM.ApplicationTemplate.html#properties) for all the available properties.
+To list currently existing templates in your environment, use a `SELECT ... FROM Orion.APM.ApplicationTemplate` query. See [Orion.APM.ApplicationTemplate Schema Reference](http://solarwinds.github.io/OrionSDK/schema/Orion.APM.ApplicationTemplate.html#properties) for all the available properties.
 The following snippet generates a list of all the templates, as displayed in the PowerShell console:
 
     $applicationTemplates = Get-SwisData -SwisConnection $swis -Query "SELECT ApplicationTemplateID, Name, Uri FROM Orion.APM.ApplicationTemplate"
@@ -19,8 +19,8 @@ The Orion SDK includes an `ImportTemplate` verb on the `Orion.APM.ApplicationTem
     $applicationTemplateId = $result.InnerText
     Write-Host "Imported template Id: $applicationTemplateId"
 
-## How to export an application template
-Similarly, when you know the id of an application template, you can export it to a file. The following code exports template of id 1 to `MyTemplate.apm-template`.
+## How to export an application monitoring template
+Similarly, when you know the ID of a template, you can export it to a file. The following code exports the template with ID 1 to `MyTemplate.apm-template`.
 
     $applicationTemplateId = 1
     # Export the template to a variable
@@ -29,8 +29,8 @@ Similarly, when you know the id of an application template, you can export it to
     # Save the template to a file
     $exportedTemplate | Out-File ".\MyTemplate.apm-template"
 
-## How to change the name of an application template
-In order to change the name of an application template, you need Uri of the application template and then call `Set-SwisObject`. Uri can be constructed as in the example below or found by selecting `Uri` column of `ApplicationTemplate` entity (see the example above). 
+## How to change the name of an application monitoring template
+To change the name of a template, you need Uniform Resource Identifier (URI) of the template and the following call: `Set-SwisObject`. The URI can be constructed as shown in the example below, or found by selecting the `Uri` column of the `ApplicationTemplate` entity (see the "How to list application monitoring templates" example above). 
 
     $uri = "swis://$hostname/Orion/Orion.APM.ApplicationTemplate/ApplicationTemplateID=$templateId"
     $properties = @{
@@ -38,8 +38,8 @@ In order to change the name of an application template, you need Uri of the appl
     }
     Set-SwisObject $swis -Uri $uri -Properties $properties
 
-## How to delete an application template
-`DeleteTemplate` verb can be used to delete an application template of given id.
+## How to delete an application monitoring template
+`DeleteTemplate` verb can be used to delete a template of a given ID, as shown in this example:
 
     Invoke-SwisVerb -swis $swis Orion.Apm.ApplicationTemplate DeleteTemplate @($applicationTemplateId)
 
