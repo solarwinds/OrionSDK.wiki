@@ -43,15 +43,15 @@ To change the name of a template, you need Uniform Resource Identifier (URI) of 
 
     Invoke-SwisVerb -swis $swis Orion.Apm.ApplicationTemplate DeleteTemplate @($applicationTemplateId)
 
-## How to list component templates
-Components are available by `Orion.APM.ComponentTemplate` entity. See [Orion.APM.ComponentTemplate Schema Reference](http://solarwinds.github.io/OrionSDK/schema/Orion.APM.ComponentTemplate.html#properties) for all the available properties.
-The following snippet prints a list of all the component templates of a given application template.
+## How to list component monitors within templates
+Templates are comprised of individual component monitors that pull specific data. For example, the HTTPS Monitor template includes only one component monitor, HTTPS monitor. The more complex AppInsight for Exchange template includes over 70 component monitors, such as Replication Status, Database Copies, Exchange Monitoring, and Active Client Logons. Note: In the Orion SDK, entities related to component monitors have "ComponentTemplate" in their titles. You can use the  `Orion.APM.ComponentTemplate` entity to extract a list of all component monitors in a template. (See [Orion.APM.ComponentTemplate Schema Reference](http://solarwinds.github.io/OrionSDK/schema/Orion.APM.ComponentTemplate.html#properties) for all the available properties.)
+The following snippet generates a list of all component monitors in a given template. 
 
     $componentTemplates = Get-SwisData -SwisConnection $swis -Query "SELECT ID, Name, ComponentType, IsDisabled, Uri FROM Orion.APM.ComponentTemplate WHERE ApplicationTemplateID = @applicationTemplateId" @{ applicationTemplateId = $applicationTemplateId }
     $componentTemplates | ForEach-Object { Write-Host "ID:" $_.ID; Write-Host "Name: " $_.Name; Write-Host "IsDisabled: " $_.IsDisabled; Write-Host "Uri: " $_.Uri; Write-Host }
 
-## How to enable or disable a component template
-Similarly to how we changed the name of an application template in the example above, we can change component template properties. In order to enable or disable a component, we need to change `IsDisabled` property, e.g.:
+## How to enable or disable component monitors in templates
+Similarly to how we changed the name of a template in the example above, we can change component monitor properties. For example, to enable or disable a component, use the following code to change the `IsDisabled` property:
 
     $uri = "swis://$hostname/Orion/Orion.APM.ComponentTemplate/ID=$componentTemplateId"
     $properties = @{
@@ -59,14 +59,14 @@ Similarly to how we changed the name of an application template in the example a
     }
     Set-SwisObject $swis -Uri $uri -Properties $properties
 
-## How to list component template settings
-Component Templates are configured by settings, which are key-value pairs. Knowing the ID of a component template `$componentTemplateId`, you can list the settings by running:
+## How to list component monitor settings
+Component monitors have different settings, as represented by key-value pairs. If you know the ID of a component monitor (its `$componentTemplateId` value), you can list the settings by running the following code:
 
     $componentTemplateSettings = Get-SwisData -SwisConnection $swis -Query "SELECT Key, Value, ValueType, Required, Uri FROM Orion.APM.ComponentTemplateSetting WHERE ComponentTemplateID = @componentTemplateId" @{ componentTemplateId = $componentTemplateId }
     $componentTemplateSettings | ForEach-Object { Write-Host "Key:" $_.Key; Write-Host "Value: " $_.Value; Write-Host "ValueType: " $_.ValueType; Write-Host "Required: " $_.Required; Write-Host "Uri: " $_.Uri; Write-Host }
 
-## How to change the setting of a component template
-Knowing the ID of a component template (`$componentTemplateId`) and a key of the setting (`$key`), you can set a new value (`$value`).
+## How to change the settings of a component monitors
+If you know the ID of a component monitor (`$componentTemplateId`) and the key of the setting (`$key`), you can set a new value (`$value`).
 
     $uri = "swis://$hostname/Orion/Orion.APM.ComponentTemplateSetting/ComponentTemplateID=$componentTemplateId,Key=`"$key`""
     $properties = @{
