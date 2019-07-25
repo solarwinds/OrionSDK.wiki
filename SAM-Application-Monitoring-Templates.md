@@ -4,7 +4,7 @@ A template can be [customized](https://documentation.solarwinds.com/en/Success_C
 
 ## How to list application monitoring templates
 To list currently existing templates in your environment, use a `SELECT ... FROM Orion.APM.ApplicationTemplate` query. See [Orion.APM.ApplicationTemplate Schema Reference](http://solarwinds.github.io/OrionSDK/schema/Orion.APM.ApplicationTemplate.html#properties) for all the available properties.
-The following snippet generates a list of all the templates, as displayed in the PowerShell console:
+The following snippet generates a list of all available templates and displays them in the PowerShell console:
 
     $applicationTemplates = Get-SwisData -SwisConnection $swis -Query "SELECT ApplicationTemplateID, Name, Uri FROM Orion.APM.ApplicationTemplate"
     $applicationTemplates | ForEach-Object { Write-Host "ID:" $_.ApplicationTemplateID; Write-Host "Name: " $_.Name; Write-Host "Uri: " $_.Uri; Write-Host }
