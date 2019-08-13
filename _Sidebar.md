@@ -19,4 +19,4 @@
   * [[SAM Application Monitoring Templates]]
 * Log Analyzer
   * [Exporting log events](Exporting-Log-Manager-for-Orion-events)
-* [[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
+* [[Schema reference|http://solarwinds.github.io/OrionSDK/]]
