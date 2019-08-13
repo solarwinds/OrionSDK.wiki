@@ -28,6 +28,6 @@ The **Orion SDK** is open source software that makes it easier for system admini
 * Log Analyzer 
   * [Exporting log events](Exporting-Log-Manager-for-Orion-events)
 
-[[Schema reference|http://solarwinds.github.io/OrionSDK/schema/]]
+[[Schema reference|http://solarwinds.github.io/OrionSDK/]]
 
 [[More information about the SWIS query language and important entity types|https://thwack.solarwinds.com/docs/DOC-186990]]
