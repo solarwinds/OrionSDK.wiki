@@ -561,12 +561,12 @@ Invoke-SwisVerb $swis IPAM.DhcpdnsManagement GetAandPTRrecordsForDnsZone  @("255
 /// <param name="propertyName">New unique Property name</param>
 /// <param name="description">Property Description</param>
 /// <param name="maxStringLength">Property ValueDbType size 'nvarchar(maxStringLength)'</param>
-/// <param name="attributeType">Property AttributeType.  AttributeType values: "Text", "Url"</param>
-/// <param name="linkTitle">Property LinkTitle. Available for AttributeType.URL</param>
+/// <param name="attributeType">Custom Property attribute, possible attribute: String, Integer, Datetime, Float, Double and Boolean</param>
+/// <param name="linkTitle">Property LinkTitle. Unused, pass null</param>
 /// <param name="addToIpAddress">Add to IP addresses. ('True' or 'False' )</param>
 /// <param name="addToGroups">Add to groups, supernets, subnets, DHCP servers, scopes and DNS servers, zones. ('True' or 'False' )</param>
 /// <returns>Operation result. True='Operation was successful', False='Operation failed'</returns>
-bool AddCustomProperty(string propertyName, string description, int maxStringLength, string attributeType = "Text", string linkTitle = "", bool addToIpAddress = false, bool addToGroups = false)
+public bool AddCustomProperty(string propertyName, string description, int maxStringLength, string attributeType = "String", string linkTitle = "", bool addToIpAddress = false, bool addToGroups = false)
 ```
 
 Sample
