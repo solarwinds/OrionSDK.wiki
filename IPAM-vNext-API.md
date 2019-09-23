@@ -572,7 +572,7 @@ public bool AddCustomProperty(string propertyName, string description, int maxSt
 Sample
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.AttrDefine AddCustomProperty @('Custom_12','description',10,'Text','','false','false')
+Invoke-SwisVerb $swis IPAM.AttrDefine AddCustomProperty @('Custom_12','description',10,'String','','true','false')
 ```
  
 # Update custom property
