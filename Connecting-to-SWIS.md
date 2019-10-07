@@ -40,7 +40,9 @@ The password for the account.  This field is only enabled when a **Server Type**
 
 Below are examples for connecting to SWIS with PowerShell via the most common methods.
 
-### Orion (v3)
+### Orion User Name and Password
+
+This corresponds to the **Orion (v3)** mode above.
 
 ``` pwsh
 $host = '12.153.24.2'
@@ -49,16 +51,16 @@ $password = 'swordfish'
 $swis = Connect-Swis -Hostname $host -Username $user -Password $password
 ```
 
-### Orion (v3) AD
+### Windows (Active Directory) Authentication
 
-You can use the Active Directory credentials of the current user...
+This corresponds to the **Orion (v3) AD** mode above. You can use the Active Directory credentials of the current user...
 
 ``` pwsh
 $host = 'myorion.mydomain.local'
 $swis = Connect-Swis -Hostname $host -Trusted
 ```
 
-... or supply alternative credentials.
+... or supply credentials for a different user account.
 
 ``` pwsh
 $host = 'myorion.mydomain.local'
@@ -68,7 +70,9 @@ $swis = Connect-Swis -Hostname $host -Credential $creds
 
 See [Get-Credential](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-credential?view=powershell-6) for more details about creating `PSCredential` objects.
 
-### Orion (v3) Certificate
+### Certificate
+
+This corresponds to the **Orion (v3) Certificate** mode above.
 
 ``` pwsh
 $host = 'localhost'
