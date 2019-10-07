@@ -1,4 +1,5 @@
 * [[About SWIS]]
+* [[Connecting to SWIS]]
 * [[SWQL Functions]]
 * [[REST]]
 * [[PowerShell]]
