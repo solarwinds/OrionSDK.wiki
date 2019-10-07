@@ -1,14 +1,16 @@
+## Connecting to SWIS with SWQL Studio
+
 When you open SWQL Studio, the **Connect to Information Service** dialog appears.
 There are several options for connecting to SWIS.
 
-## Server Name
+### Server Name
 
 Enter the name or IP address of the Orion server you would like to connect to.  Do not specify the port number.  Examples:
 
 * myorion.mydomain.local
 * 12.153.24.2
 
-## Server Type
+### Server Type
 
 Server Type | Description
 --- | ---
@@ -26,10 +28,49 @@ NCM (Windows Authentication) | This is like the **NCM** mode, but it uses your W
 NCM Integration | This is similar to the **NCM** mode, but it connects to a different endpoint over SSL.
 Java over HTTP | This is similar to **Orion (v3) over HTTPS**, but you must specify the full URL instead of just the hostname. This allows for connecting to other implementations of the SWIS SOAP interface. Now that [Virtualization Manager (VMAN)](https://www.solarwinds.com/virtualization-manager) has fully transitioned to just being an Orion module, this mode is no longer useful.
 
-## User Name
+### User Name
 
 The user name for the account.  This field is only enabled when a **Server Type** is selected that allows a user name to be specified.
 
-## Password
+### Password
 
 The password for the account.  This field is only enabled when a **Server Type** is selected that allows a password to be specified.
+
+## Connecting to SWIS with PowerShell
+
+Below are examples for connecting to SWIS with PowerShell via the most common methods.
+
+### Orion (v3)
+
+``` pwsh
+$host = '12.153.24.2'
+$user = 'admin'
+$password = 'swordfish'
+$swis = Connect-Swis -Hostname $host -Username $user -Password $password
+```
+
+### Orion (v3) AD
+
+You can use the Active Directory credentials of the current user...
+
+``` pwsh
+$host = 'myorion.mydomain.local'
+$swis = Connect-Swis -Hostname $host -Trusted
+```
+
+... or supply alternative credentials.
+
+``` pwsh
+$host = 'myorion.mydomain.local'
+$creds = Get-Credential  # display a window asking for credentials
+$swis = Connect-Swis -Hostname $host -Credential $creds
+```
+
+See [Get-Credential](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-credential?view=powershell-6) for more details about creating `PSCredential` objects.
+
+### Orion (v3) Certificate
+
+``` pwsh
+$host = 'localhost'
+$swis = Connect-Swis -Hostname $host -Certificate
+```
