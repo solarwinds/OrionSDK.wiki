@@ -35,6 +35,11 @@ To install PowerOrion, follow these steps:
 
    2. `$home\Documents\WindowsPowerShell\Modules` (`%UserProfile%\Documents\WindowsPowerShell\Modules`) - this will install PowerShell for the current user only.
 
+Alternatively you can try installing the module from an admin PowerShell session:
+```powershell
+Install-Module PowerOrion
+```
+
 Now that PowerOrion is installed, you can load it into the current PowerShell session with:
 
 ```powershell
