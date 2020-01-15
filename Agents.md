@@ -158,3 +158,9 @@ public Tuple<bool, string, int, int> ValidateDeploymentCredentials(
 ```
 
 Returns 4-Tuple of bool, string, int, and int. The boolean tells if credentials are valid. The string contains an error message if credentials are not valid. The first int tells if there is an agent on the machine already installed (monitored by either this or another server); the values are defined by the `SolarWinds.AgentManagement.Contract.AgentDetectionInfo` enum. The second int tells what is the failure code; the values are defined by the `SolarWinds.AgentManagement.Contract.DeploymentFailureReason` enum.
+
+## Update resources on agent nodes in bulk
+
+If you are running NPM 2019.4 or later, you can use the `ScheduleListResources` verb on `Orion.Nodes` when you want to bulk update all resources on agent nodes, such as interfaces or volumes.
+The [ImportListResources.ps1](https://github.com/solarwinds/OrionSDK/blob/master/Samples/PowerShell/ImportListResources.ps1) sample script shows how to do this in PowerShell.
+It also uses the `GetScheduledListResourcesStatus` verb to check on the status of the job as it progresses, and it invokes `ImportListResourcesResult` to perform the import when it is complete.
