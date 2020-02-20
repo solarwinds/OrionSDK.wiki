@@ -204,7 +204,7 @@ enum EntityAlertSuppressionMode
 }
 ```
 
-`GetAlertSuppressionState` can be used to verify the current alert suppression state of an entity, taking into account possible alert suppression inherited from a parent entity and alert suppression that may be scheduled to being in the future.
+`GetAlertSuppressionState` can be used to verify the current alert suppression state of an entity, taking into account possible alert suppression inherited from a parent entity and alert suppression that may be scheduled in the future.
 
 ### Verb: SuppressAlerts
 
