@@ -35,3 +35,13 @@ To end the unmanage period for a node early (before the scheduled `unmanageUntil
 ```csharp
 void Remanage(string netObjectId)
 ```
+To call this verb from PowerShell, use a script like this:
+
+```powershell
+Import-Module SwisPowerShell
+$swis = Connect-Swis # put your connection options here
+$nodeId = 42
+$start = [DateTime]::UtcNow
+$end = $start.AddHours(1)
+Invoke-SwisVerb $swis Orion.Nodes Remanage @("N:$nodeId")
+```
