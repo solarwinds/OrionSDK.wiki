@@ -35,6 +35,15 @@ To authorize an existing Windows or Active Directory account to access Orion, in
 
 As with `CreateOrionAccount`, the resulting account has minimal user rights but no account limitations. The `accountID` of the new account will be the `userOrGroupName` provided.
 
+## SAML accounts
+
+To authorize an existing SAML user to access Orion, invoke the `Orion.Accounts.CreateSAMLAccount` verb, which has two parameters:
+
+1. `accountType` - this should be `5` if you are adding an individual user account or `6` if you are adding a group account
+2. `userOrGroupName` - the name of the user or group account to add.
+
+As with `CreateOrionAccount`, the resulting account has minimal user rights but no account limitations. The `accountID` of the new account will be the `userOrGroupName` provided.
+
 # Modifying accounts
 
 To adjust user rights, invoke the `Orion.Accounts.UpdateAccount` verb, which has two parameters:
