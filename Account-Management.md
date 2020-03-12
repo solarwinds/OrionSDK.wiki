@@ -1,11 +1,16 @@
 The Orion platform provides an API for most account management tasks through the `Orion.Accounts` SWIS entity type.
 
-Orion supports two categories of accounts:
+Orion supports tree categories of accounts:
 
 * "Orion accounts" exist only in the Orion database. The default "admin" and "guest" accounts that are created by default when you create a new Orion database fall into this category. The database stores a salted hash of the account's password for authentication.
-* "Windows accounts" or "AD accounts" are either local Windows accounts on the Orion server or Active Directory accounts that have been authorized to access Orion. Both individual accounts and group accounts are supported. If group accounts are used, any user who is a member of that group can access Orion. Users who are authorized via group membership inherit permissions from the group but have separate individual storage for preferences.
+* "Windows accounts" or "AD accounts" are either local Windows accounts on the Orion server or Active Directory accounts that have been authorized to access Orion. 
+* "SAML accounts SSO" works by transferring the user’s identity from one place (the identity provider) to another (the service provider).
 
-> **Note**: If it makes sense in your environment, configuring Active Directory integration for Orion, authorizing an appropriate set of AD groups in Orion, and doing account management in AD is preferable to directly managing Orion accounts. This process is described in [this article](https://support.solarwinds.com/Success_Center/Network_Performance_Monitor_(NPM)/Network_Performance_Monitor_Getting_Started_Guide/060_User_accounts/030_Use_Active_Directory_credentials_for_users).
+For "Windows" or "SAML", both individual accounts and group accounts are supported. If group accounts are used, any user who is a member of that group can access Orion. Users who are authorized via group membership inherit permissions from the group but have separate individual storage for preferences.
+
+> **Note**: If it makes sense in your environment, configuring Active Directory or SAML integration for Orion, authorizing an appropriate set of AD/LDAP groups in Orion, and doing account management in AD/LDAP is preferable to directly managing Orion accounts. 
+For Windows, the process is described in [this article](https://support.solarwinds.com/Success_Center/Network_Performance_Monitor_(NPM)/Network_Performance_Monitor_Getting_Started_Guide/060_User_accounts/030_Use_Active_Directory_credentials_for_users).
+For SAML, the process is described in [this article](https://documentation.solarwinds.com/en/Success_Center/orionplatform/Content/core-users-SAML-authentication.htm)
 
 All operations except querying accounts require the `AllowAdmin` user right.
 
