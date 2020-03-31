@@ -25,7 +25,7 @@ Similarly, when you know the ID of a template, you can export it to a file. The 
     $applicationTemplateId = 1
     # Export the template to a variable
     $result = Invoke-SwisVerb -Swis $swis Orion.APM.ApplicationTemplate ExportTemplate @($applicationTemplateId)
-    $exportedTemplate = $res.InnerText
+    $exportedTemplate = $result.InnerText
     # Save the template to a file
     $exportedTemplate | Out-File ".\MyTemplate.apm-template"
 
