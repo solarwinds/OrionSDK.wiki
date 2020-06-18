@@ -673,10 +673,10 @@ Available properties:
 | DnsBackward    | string                 | undefined     |                 | must be undefined when Status is Available |
 | DhcpClientName | string                 | undefined     |                 | must be undefined when Status is Available   <br> must be defined when DHCP Reservation is going to be created |
 | Comments       | string                 | undefined     |                 | must be undefined when Status is Available |
-| ResponseTime   | int                    | undefined     |                 | | 
+| ResponseTime   | int                    | undefined     |                 | [Non editable] | 
 | Status         | string (IPNodeStatus)  | "Available"   |                 | IPNodeStatus values: "Used", "Available", "Reserved", "Transient", "Blocked" |
 | AllocPolicy    | string (IPAllocPolicy) | undefined     |                 | IPAllocPolicy values: "Static", "Dynamic" |
-| SkipScan       | bool                   | true          |                 |  | 
+| SkipScan       | bool                   | false         |                 |  | 
  
 Sample
 
