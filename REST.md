@@ -1,6 +1,6 @@
 # SWIS REST/JSON Endpoint
 
-The easiest way to explain the formats of the requests and responses for various operations with the REST endpoint is by illustration.
+The easies2t way to explain the formats of the requests and responses for various operations with the REST endpoint is by illustration.
 
 ## REST Request and Response Formats
 
