@@ -1,6 +1,6 @@
 # What is it?
 
-PowerOrion is a PowerShell Module, based on the Orion SDK. Essentially it is an attempt to take some of the sample scripts included in the SDK, and to convert those to PowerShell Cmdlets 
+SwisPowerShell is a PowerShell Module, based on the Orion SDK. Essentially it is an attempt to take some of the sample scripts included in the SDK, and to convert those to PowerShell Cmdlets 
 
 # Why A Module?
 
@@ -23,33 +23,33 @@ Converting this code into a module has several benefits:
 
 # Installing the Module
 
-To install PowerOrion, follow these steps:
+To install SwisPowerShell, follow these steps:
 
 1. Visit https://github.com/solarwinds/OrionSDK, click the green "Clone or download" button, and then click "Download ZIP".
 
 2. Extract the zip to a temp directory.
 
-3. Copy the `PowerOrion` directory from the `Samples\PowerShell` directory you just extract to either:
+3. Copy the `SwisPowerShell` directory from the `Samples\PowerShell` directory you just extract to either:
 
-   1. `$pshome\Modules` (`%windir%\System32\WindowsPowerShell\v1.0\Modules`) - this will install PowerOrion system-wide.
+   1. `$pshome\Modules` (`%windir%\System32\WindowsPowerShell\v1.0\Modules`) - this will install SwisPowerShell system-wide.
 
    2. `$home\Documents\WindowsPowerShell\Modules` (`%UserProfile%\Documents\WindowsPowerShell\Modules`) - this will install PowerShell for the current user only.
 
 Alternatively you can try installing the module from an admin PowerShell session:
 ```powershell
-Install-Module PowerOrion
+Install-Module SwisPowerShell
 ```
 
-Now that PowerOrion is installed, you can load it into the current PowerShell session with:
+Now that SwisPowerShell is installed, you can load it into the current PowerShell session with:
 
 ```powershell
-Import-Module PowerOrion
+Import-Module SwisPowerShell
 ```
 
 To see a list of all commands:
 
 ```powershell
-Get-Command -Module PowerOrion
+Get-Command -Module SwisPowerShell
 ```
 
 For more information on installing and using modules see
