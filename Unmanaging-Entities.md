@@ -41,7 +41,7 @@ To call this verb from PowerShell, use a script like this:
 Import-Module SwisPowerShell
 $swis = Connect-Swis # put your connection options here
 $nodeId = 42
-$start = [DateTime]::UtcNow
+$start = (Get-Date).ToUniversalTime()  # or "[DateTime]::UtcNow"
 $end = $start.AddHours(1)
 Invoke-SwisVerb -SwisConnection $swis -EntityType "Orion.Nodes" -Verb "Remanage" -Arguments @("N:$nodeId")
 ```
