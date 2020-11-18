@@ -43,5 +43,5 @@ $swis = Connect-Swis # put your connection options here
 $nodeId = 42
 $start = [DateTime]::UtcNow
 $end = $start.AddHours(1)
-Invoke-SwisVerb $swis Orion.Nodes Remanage @("N:$nodeId")
+Invoke-SwisVerb -SwisConnection $swis -EntityType "Orion.Nodes" -Verb "Remanage" -Arguments @("N:$nodeId")
 ```
