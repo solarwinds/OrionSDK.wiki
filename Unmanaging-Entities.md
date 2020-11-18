@@ -25,7 +25,7 @@ $swis = Connect-Swis # put your connection options here
 $nodeId = 42
 $start = [DateTime]::UtcNow
 $end = $start.AddHours(1)
-Invoke-SwisVerb $swis Orion.Nodes Unmanage @("N:$nodeId", $start, $end, $false)
+Invoke-SwisVerb -SwisConnection $swis -EntityName "Orion.Nodes" -Verb "Unmanage" -Arguments @("N:$nodeId", $start, $end, $false)
 ```
 
 # Remanaging Nodes
@@ -41,7 +41,5 @@ To call this verb from PowerShell, use a script like this:
 Import-Module SwisPowerShell
 $swis = Connect-Swis # put your connection options here
 $nodeId = 42
-$start = (Get-Date).ToUniversalTime()  # or "[DateTime]::UtcNow"
-$end = $start.AddHours(1)
-Invoke-SwisVerb -SwisConnection $swis -EntityName "Orion.Nodes" -Verb "Remanage" -Arguments @("N:$nodeId", $start, $end, $false)
+Invoke-SwisVerb -SwisConnection $swis -EntityName "Orion.Nodes" -Verb "Remanage" -Arguments @("N:$nodeId")
 ```
