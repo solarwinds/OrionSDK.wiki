@@ -30,6 +30,7 @@ SolarWinds Query Language supports a number of built-in functions that can be us
 * `Day(d)` - Returns the day of the month of `d`.
 * `DayDiff(a, b)` - Returns the number of days (rounded to the nearest integer) that `b` is later than `a`.
 * `DayOfYear(d)` - Returns the day of year of `d`. January 1 is 1, February 1 is 32, etc.
+* `Downsample(d, p)` - Rounds the supplied timestamp `d` to the defined time period `p`.  For example, a period of `'00:15:00'` would round to the nearest 15 minute time increment.
 * `GetDate()` - Returns the current date in local time at the Orion server.
 * `GetUtcDate()` - Returns the current date and time in UTC.
 * `Hour(d)` - Returns the hour part of `d` (in 24 hour format).
