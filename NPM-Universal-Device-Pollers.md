@@ -26,7 +26,7 @@ Once you have the NodeID and CustomPollerID values, use them to create an instan
 $swis = Connect-Swis -Hostname localhost -Username admin -Password ""
 $nodeId = 14
 $customPollerId = 'cb0010a2-76c3-4230-b858-9448ad579758'
-New-SwisObject $swis Orion.NPM.CustomPollerAssignmentOnNode @{NodeID=nodeId;CustomPollerID=$customPollerId}
+New-SwisObject $swis Orion.NPM.CustomPollerAssignmentOnNode @{NodeID=$nodeId;CustomPollerID=$customPollerId}
 ```
 
 In [[REST]], that looks like this:
