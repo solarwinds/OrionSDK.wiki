@@ -6,6 +6,7 @@ Network Configuration Manager 7.4 (released in 2015) introduced a new API for ma
 
 ### Verb: DownloadConfig
 
+
 Download configs for multiple devices and store them in NCM database.
 
 ```csharp
