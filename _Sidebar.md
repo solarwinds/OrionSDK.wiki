@@ -13,7 +13,7 @@
   * [[NTA 4.0 Entity Model]]
 * Network Configuration Manager
   * [[NCM Config Transfer]]
- *  [[NCM-Connection-Profiles]]
+  * [[NCM-Connection-Profiles]]
   * [[NCM Config Search]]
 * IP Address Manager
   * [[IPAM API]]
