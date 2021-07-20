@@ -178,6 +178,7 @@ When reservation time expires IP node status is set to available.
 /// <param name="subnetCidr">Subnet CIDR</param>
 /// <param name="hierarchyGroup">Hierarchy group name</param>
 /// <param name="reservationTimeInMinutes">Reservation Time In Minutes. Default value is "10"</param>
+/// <param name="addressToStart">Address from which available addresses will be reserved. By default addresses will be reserved from first available address in subnet.</param>
 /// <returns>Reserved IpAddress</returns>
 public string StartIpReservationForGroup(string subnetAddress, string subnetCidr, string hierarchyGroup, int reservationTimeInMinutes = 10)
   
@@ -202,7 +203,7 @@ public void CancelIpReservationForGroup(string reservedIpAddress, string hierarc
 Sample
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement StartIpReservationForGroup @("199.10.1.0", "24", "Hierarchy Group", "15")
+Invoke-SwisVerb $swis IPAM.SubnetManagement StartIpReservationForGroup @("199.10.1.0", "24", "Hierarchy Group", "15", "199.10.1.24")
   
 Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservationForGroup @("199.10.1.1", "Reserved", "Hierarchy Group")
  
