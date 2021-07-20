@@ -136,8 +136,9 @@ When reservation time expires IP node status is set to available.
 /// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.1"</param>
 /// <param name="subnetCidr">Subnet CIDR</param>
 /// <param name="reservationTimeInMinutes">Reservation Time In Minutes. Default value is "10"</param>
+/// <param name="addressToStart">Address from which available addresses will be reserved. By default addresses will be reserved from first available address in subnet.</param>
 /// <returns>Reserved IpAddress</returns>
-string StartIpReservation(string subnetAddress, string subnetCidr, int reservationTimeInMinutes = 10)
+string StartIpReservation(string subnetAddress, string subnetCidr, int reservationTimeInMinutes = 10, string addressToStart = "")
   
 /// <summary>
 /// Finish IpAddress Reservation with specific status.
@@ -158,7 +159,7 @@ void CancelIpReservation(string reservedIpAddress)
 Sample
 
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement StartIpReservation @("199.10.1.0", "24", "15")
+Invoke-SwisVerb $swis IPAM.SubnetManagement StartIpReservation @("199.10.1.0", "24", "15", "199.19.1.24")
   
 Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservation @("199.10.1.1", "Reserved")
  
