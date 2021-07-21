@@ -180,7 +180,7 @@ When reservation time expires IP node status is set to available.
 /// <param name="reservationTimeInMinutes">Reservation Time In Minutes. Default value is "10"</param>
 /// <param name="addressToStart">Address from which available addresses will be reserved. By default addresses will be reserved from first available address in subnet.</param>
 /// <returns>Reserved IpAddress</returns>
-public string StartIpReservationForGroup(string subnetAddress, string subnetCidr, string hierarchyGroup, int reservationTimeInMinutes = 10)
+public string StartIpReservationForGroup(string subnetAddress, string subnetCidr, string hierarchyGroup, int reservationTimeInMinutes = 10, string addressToStart = "")
   
 /// <summary>
 /// Finish IpAddress Reservation with specific status if it exists into specific Hierarchy group.
