@@ -63,6 +63,23 @@ IPv6
 Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIp @("1212::3", "24")
 ```
 
+# Get first available IP Address for specific subnet via friendly name
+Method returns first available IP node for the existing subnet using friendly name only. Error will be returned if non-existing subnet will be specified. It doesn't change status of the returned node. 
+
+```csharp
+/// <summary>
+/// Get first available IP Address for subnet with specific friendly name
+/// </summary>
+/// <param name="friendlyName">Friendly name of the subnet</param>
+/// <returns>First Available IpAddress from Subnet</returns>
+public string GetFirstAvailableIpViaFriendlyName(string friendlyName)
+```
+
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement GetFirstAvailableIpViaFriendlyName @("FriendlyName")
+```
+
 # Get first available IP Address for specific subnet in specific Hierarchy group
 Method returns first available IP node for the existing subnet in the specific Hierarchy group. Error will be returned if non-existing subnet will be specified. It doesn't change status of the returned node. 
 
