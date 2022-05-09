@@ -7,5 +7,5 @@ The IPAM API is documented separately by version:
 * [[IPAM 4.7 API]]
 * [[IPAM 4.9 API]]
 * [[IPAM 2019.4 and higher versions API]]
-* [[IPAM-Observability-2022.2]]
+* [[IPAM Observability 2022.2]]
 * [[IPAM vNext API]] (unreleased)
