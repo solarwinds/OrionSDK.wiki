@@ -192,7 +192,7 @@ Note: The first two keys `<Key>Name</Key>` and `<Key>Description</Key>` are prop
 <body>
 <!--StartFragment-->
 
-Credential TypeType | Description | Default OwnerOwner | Configuration Example (SWQL Studio)Properties | Supported in
+Credential Type `Type` | Description | Default Owner `Owner` | Configuration Example (SWQL Studio) `Properties` | Supported in
 -- | -- | -- | -- | --
 SolarWinds.Orion.Core.SharedCredentials.Credentials.UsernamePasswordCredential | Username & Password combo; used throughout the product (e.g. discovery, alerting\reporting actions etc.). | Orion | Properties | 2022.4. and later
 SolarWinds.APM.Common.Credentials.ApmUsernamePasswordCredential | SAM module’s version of the UsernamePasswordCredentials; used in SAM specific features (e.g. applications discovery). | APM | Properties | 2022.4. and later
