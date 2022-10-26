@@ -164,7 +164,7 @@ Each instance of `Orion.Credential` represents one shared credential set. Notabl
 ### Verb: CreateCredentials
 
 ```csharp
-Orion.AlertActive CreateCredentials (string type, Dictionary[string, string] properties, string owner)
+Orion.AlertActive CreateCredentials (string type, Dictionary<string, string> properties, string owner)
 ```
 Use this verb to create a credential set of a given type. Requires the following arguments:
 * `Type` - Corresponds to the CredentialType property of Orion.Credential entity; see the table below for all available formats.
@@ -178,7 +178,7 @@ Note: The `Type` and `Owner` properties of the credential set cannot be changed 
 ### Verb: UpdateCredentials
 
 ```csharp
-Orion.AlertActive UpdateCredentials (int id, Dictionary[string, string] properties)
+Orion.AlertActive UpdateCredentials (int id, Dictionary<string, string> properties)
 ```
 Use this verb to update an already existing credential set of a given type. Requires the following arguments:
 * `ID` - Corresponds to the ID property of Orion.Credential entity; an ID of an existing credential set to be updated.
@@ -188,3 +188,20 @@ Use this verb to update an already existing credential set of a given type. Requ
 The following table lists all supported credential types, their default owners, and example properties (in the format applicable for invoking the verbs in SWQL Studio).
 
 Note: The first two keys `<Key>Name</Key>` and `<Key>Description</Key>` are properties of the credentials set itself and are not part of the credentials data (e.g. username, password).
+<html>
+<body>
+<!--StartFragment-->
+
+Credential TypeType | Description | Default OwnerOwner | Configuration Example (SWQL Studio)Properties | Supported in
+-- | -- | -- | -- | --
+SolarWinds.Orion.Core.SharedCredentials.Credentials.UsernamePasswordCredential | Username & Password combo; used throughout the product (e.g. discovery, alerting\reporting actions etc.). | Orion | Properties | 2022.4. and later
+SolarWinds.APM.Common.Credentials.ApmUsernamePasswordCredential | SAM module’s version of the UsernamePasswordCredentials; used in SAM specific features (e.g. applications discovery). | APM | Properties | 2022.4. and later
+SolarWinds.Orion.Core.SharedCredentials.Credentials.ApiKeyCredential | Used in “Send GET\POST Request” Alerting action for the Token Authentication option. | Orion | Properties | 2022.4. and later
+SolarWinds.Orion.Core.SharedCredentials.Credentials.SmtpServerCredential | Basic authentication credentials for an SMTP Server (used by alert\reporting actions). | Orion | Properties | 2022.4. and later
+SolarWinds.Orion.Core.Models.Credentials.SnmpCredentialsV3 | Node SNMPv3 credentials | Orion | Properties | 2022.4. and later
+SolarWinds.Orion.Core.Models.Credentials.SnmpCredentialsV2 | Node SNMPv2 credentials (only for discovery), include regular SNMPv1. | Orion | Properties | 2022.4. and later
+SolarWinds.Orion.Core.SharedCredentials.Credentials.CliCredential | Node credentials for CLI polling | CLI | Properties | 2022.4. and later
+
+<!--EndFragment-->
+</body>
+</html>
