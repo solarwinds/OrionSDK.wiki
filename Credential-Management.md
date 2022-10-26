@@ -149,31 +149,25 @@ _Supported since Orion Platform 2018.4 (NPM 12.4)_
 
 ## Shared Credentials Verbs
 
-Shared Credentials help you ensure that all existing Hybrid Cloud Observability credential sets follow a unified set of rules regarding their structure, storage, and management operations. Hybrid Cloud Observability 2022.4 introduced two verbs for managing shared credentials: CreateCredentials and UpdateCredentials; these verbs support most common credential types. 
+Shared credentials verbs allow managing credentials of different types. Hybrid Cloud Observability 2022.4 introduced two verbs for managing shared credentials: `CreateCredentials` and `UpdateCredentials`; these verbs support most common credential types. 
 
 See the table below for the full list of supported credential types.
-
-### Orion.Credential
-Each instance of `Orion.Credential` represents one shared credential set. Notable properties include:
-
-* `ID` - The primary key assigned to the credential set.
-* `Name` - The name assigned to the credential set to distinguish it from the rest; it is not part of actual credentials data (e.g. username, password).
-* `CredentialType` - The credential set type in a specific format.
-* `CredentialOwner` - The owner of the credential set, usually a module or a feature, used for determining in which parts of the product the credentials may be used.
 
 ### Verb: CreateCredentials
 
 ```csharp
 Orion.AlertActive CreateCredentials (string type, Dictionary<string, string> properties, string owner)
 ```
-Use this verb to create a credential set of a given type. Requires the following arguments:
-* `Type` - Corresponds to the CredentialType property of Orion.Credential entity; see the table below for all available formats.
-* `Properties` - Configuration of the credential set listed in the form of a dictionary; see the table below for all example configurations.
-* `Owner` - same as CredentialOwner property of Orion.Credential entity; see the table below for all available values.
+Use this verb to create a credential set of a given type. Requires the following parameters:
+* `type` - corresponds to the `CredentialType` property of Orion.Credential entity; see the table below for all available formats
+* `Properties` - configuration of the credential set listed in the form of a dictionary; see the table below for all example configurations
+* `Owner` - same as `CredentialOwner` property of Orion.Credential entity; see the table below for all available values.
 
-To prevent potential issues, the verb does not allow you to create duplicates. The following arguments determine that the credential set is unique: `Name`, which is read from the Properties field, & `Type` & `Owner`.
+To prevent potential issues, the verb does not allow you to create duplicates. The following arguments determine that the credential set is unique: `Name`, which is read from the `Properties` parameter, & `Type` & `Owner`.
 
-Note: The `Type` and `Owner` properties of the credential set cannot be changed afterward.
+Note: The Type and Owner properties of the credential set cannot be changed afterward.
+
+_Supported since: Hybrid Cloud Observability 2022.4_
 
 ### Verb: UpdateCredentials
 
@@ -181,10 +175,13 @@ Note: The `Type` and `Owner` properties of the credential set cannot be changed 
 Orion.AlertActive UpdateCredentials (int id, Dictionary<string, string> properties)
 ```
 Use this verb to update an already existing credential set of a given type. Requires the following arguments:
-* `ID` - Corresponds to the ID property of Orion.Credential entity; an ID of an existing credential set to be updated.
-* `Properties` - Configuration of the credential set listed in the form of a dictionary; see the table below for all example configurations.
+* `ID` - corresponds to the `ID` property of Orion.Credential entity; an ID of an existing credential set to be updated
+* `Properties` - configuration of the credential set listed in the form of a dictionary; see the table below for all example configurations.
+
+_Supported since: Hybrid Cloud Observability 2022.4_
 
 ### Supported credential types and example properties
+
 The following table lists all supported credential types, their default owners, and example properties (in the format applicable for invoking the verbs in SWQL Studio).
 
 Note: The first two keys `<Key>Name</Key>` and `<Key>Description</Key>` are properties of the credentials set itself and are not part of the credentials data (e.g. username, password).
