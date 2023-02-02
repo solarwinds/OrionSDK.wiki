@@ -201,9 +201,8 @@ SolarWinds.Orion.Core.SharedCredentials.Credentials.CliCredential | Node credent
 SolarWinds.Orion.Core.SharedCredentials.Credentials.BearerTokenCredential | API Poller credentials | Orion | <details><summary>Properties</summary><code>\<ArrayOfKeyValueOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/2003/10/Serialization/Arrays" \>\<KeyValueOfstringstring\>\<Key\>Name\</Key\>\<Value\>bearer_token_credset\</Value\>\</KeyValueOfstringstring\>\<KeyValueOfstringstring\>\<Key\>Description\</Key\>\<Value\>bearer_token_desc\</Value\>\</KeyValueOfstringstring\>\<KeyValueOfstringstring\>\<Key\>Token\</Key\>\<Value\>bearer_token\</Value\>\</KeyValueOfstringstring\>\</ArrayOfKeyValueOfstringstring\></code></details> | 2023.2. and later 
 SolarWinds.Orion.Core.SharedCredentials.Credentials.OAuth2Credential | SMTP server and API Poller credentials | Orion | <details><summary>Properties</summary><code>\<ArrayOfKeyValueOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/2003/10/Serialization/Arrays" \>\<KeyValueOfstringstring\>\<Key\>Name\</Key\>\<Value\>oAuth2.0Cred\</Value\>\</KeyValueOfstringstring\>\<KeyValueOfstringstring\>\<Key\>Description\</Key\>\<Value\>oAuth2.0Cred_desc\</Value\>\</KeyValueOfstringstring\>\<KeyValueOfstringstring\>\<Key\>ClientSecret\</Key\>\<Value\>client secret value\</Value\>\</KeyValueOfstringstring\>\<KeyValueOfstringstring\>\<Key\>ClientId\</Key\>\<Value\>client id\</Value\>\</KeyValueOfstringstring\>\<KeyValueOfstringstring\>\<Key\>Scope\</Key\>\<Value\>scope\</Value\>\</KeyValueOfstringstring\>\<KeyValueOfstringstring\>\<Key\>AccessTokenUrl\</Key\>\<Value\>access token url\</Value\>\</KeyValueOfstringstring\>\<KeyValueOfstringstring\>\<Key\>Tenant\</Key\>\<Value\>tenant\</Value\>\</KeyValueOfstringstring\>\</ArrayOfKeyValueOfstringstring\></code></details> | 2023.2. and later
 
-```csharp
-API Poller credentials support
-```
+### API Poller credentials support
+
 API Poller use the following credentials types with owner parameter set to `ApiPoller`:
 * Api Key credentials - SolarWinds.Orion.Core.SharedCredentials.Credentials.ApiKeyCredential type.
 * Basic Auth credentials - SolarWinds.Orion.Core.SharedCredentials.Credentials.UsernamePasswordCredential type.
