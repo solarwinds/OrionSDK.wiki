@@ -149,7 +149,7 @@ _Supported since Orion Platform 2018.4 (NPM 12.4)_
 
 ## Shared Credentials Verbs
 
-Shared credentials verbs allow managing credentials of different types. Hybrid Cloud Observability 2022.4 introduced two verbs for managing shared credentials: `CreateCredentials` and `UpdateCredentials`; these verbs support most common credential types. 
+Shared credentials verbs allow managing credentials of different types. The SolarWinds Platform 2022.4 introduced two verbs for managing shared credentials: `CreateCredentials` and `UpdateCredentials`; these verbs support most common credential types. 
 
 See the table below for the full list of supported credential types.
 
@@ -167,7 +167,7 @@ To prevent potential issues, the verb does not allow you to create duplicates. T
 
 Note: The Type and Owner properties of the credential set cannot be changed afterward.
 
-_Supported since: Hybrid Cloud Observability 2022.4_
+_Supported since: SolarWinds Platform 2022.4_
 
 ### Verb: UpdateCredentials
 
@@ -178,7 +178,7 @@ Use this verb to update an already existing credential set of a given type. Requ
 * `ID` - corresponds to the `ID` property of Orion.Credential entity; an ID of an existing credential set to be updated
 * `Properties` - configuration of the credential set listed in the form of a dictionary; see the table below for all example configurations.
 
-_Supported since: Hybrid Cloud Observability 2022.4_
+_Supported since: SolarWinds Platform 2022.4_
 
 ### Supported credential types and example properties
 
@@ -209,7 +209,7 @@ API Poller use the following credentials types with owner parameter set to `ApiP
 * Bearer Token credentials - SolarWinds.Orion.Core.SharedCredentials.Credentials.BearerTokenCredential type.
 * oAuth 2.0 credentials - SolarWinds.Orion.Core.SharedCredentials.Credentials.OAuth2Credential type.
 
-_Supported since: Hybrid Cloud Observability 2023.2_
+_Supported since: SolarWinds Platform 2023.2_
 
 <!--EndFragment-->
 </body>
