@@ -156,7 +156,7 @@ See the table below for the full list of supported credential types.
 ### Verb: CreateCredentials
 
 ```csharp
-Orion.AlertActive CreateCredentials (string type, Dictionary<string, string> properties, string owner)
+Orion.Credential CreateCredentials (string type, Dictionary<string, string> properties, string owner)
 ```
 Use this verb to create a credential set of a given type. Requires the following parameters:
 * `type` - corresponds to the `CredentialType` property of Orion.Credential entity; see the table below for all available formats
@@ -172,7 +172,7 @@ _Supported since: SolarWinds Platform 2022.4_
 ### Verb: UpdateCredentials
 
 ```csharp
-Orion.AlertActive UpdateCredentials (int id, Dictionary<string, string> properties)
+Orion.Credential UpdateCredentials (int id, Dictionary<string, string> properties)
 ```
 Use this verb to update an already existing credential set of a given type. Requires the following arguments:
 * `ID` - corresponds to the `ID` property of Orion.Credential entity; an ID of an existing credential set to be updated
