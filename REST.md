@@ -2,15 +2,17 @@
 
 The easiest way to explain the formats of the requests and responses for various operations with the REST endpoint is by illustration.
 
+Orion Platform had been using port 17778 for REST communication until the 2022.4.1 release. This changed in the 2023.1 release where the REST endpoint can be found on port 17774 and port 17778 is deprecated and will be removed in a future release. See [SWIS REST API Port Deprecation, did you know?](https://thwack.solarwinds.com/product-forums/the-orion-platform/f/orion-sdk/98142/swis-rest-api-port-deprecation-did-you-know) for details.  
+
 ## REST Request and Response Formats
 
 ### Query Request
 
 ```text
-GET https://localhost:17778/SolarWinds/InformationService/v3/Json/Query?query=SELECT+Uri+FROM+Orion.Pollers+ORDER+BY+PollerID+WITH+ROWS+1+TO+3+WITH+TOTALROWS HTTP/1.1
+GET https://localhost:17774/SolarWinds/InformationService/v3/Json/Query?query=SELECT+Uri+FROM+Orion.Pollers+ORDER+BY+PollerID+WITH+ROWS+1+TO+3+WITH+TOTALROWS HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 ```
 
@@ -42,10 +44,10 @@ Body reformatted for easier reading
 ### Query with Parameters Request
 
 ```text
-POST https://localhost:17778/SolarWinds/InformationService/v3/Json/Query HTTP/1.1
+POST https://localhost:17774/SolarWinds/InformationService/v3/Json/Query HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 Content-Type: application/json
 Content-Length: 130
@@ -92,10 +94,10 @@ To send a multi-valued parameter for use with a `WHERE x IN (...)`-style query, 
 ### Invoke Request
 
 ```json
-POST https://localhost:17778/SolarWinds/InformationService/v3/Json/Invoke/Metadata.Entity/GetAliases HTTP/1.1
+POST https://localhost:17774/SolarWinds/InformationService/v3/Json/Invoke/Metadata.Entity/GetAliases HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 Content-Type: application/json
 Content-Length: 39
@@ -120,10 +122,10 @@ The Metadata.GetAliases verb takes one string argument and returns a PropertyBag
 ### Create Request
 
 ```json
-POST https://localhost:17778/SolarWinds/InformationService/v3/Json/Create/Orion.Pollers HTTP/1.1
+POST https://localhost:17774/SolarWinds/InformationService/v3/Json/Create/Orion.Pollers HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 Content-Type: application/json
 Content-Length: 92
@@ -146,10 +148,10 @@ Date: Fri, 27 Jul 2012 19:27:11 GMT
 ### Read Request
 
 ```text
-GET https://localhost:17778/SolarWinds/InformationService/v3/Json/swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=6 HTTP/1.1
+GET https://localhost:17774/SolarWinds/InformationService/v3/Json/swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=6 HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 ```
 
@@ -168,10 +170,10 @@ Date: Fri, 27 Jul 2012 19:30:02 GMT
 ### Update Request
 
 ```json
-POST https://localhost:17778/SolarWinds/InformationService/v3/Json/swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=6 HTTP/1.1
+POST https://localhost:17774/SolarWinds/InformationService/v3/Json/swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=6 HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 Content-Type: application/json
 Content-Length: 29
@@ -191,10 +193,10 @@ Date: Fri, 27 Jul 2012 19:32:06 GMT
 ### BulkUpdate Request
 
 ```json
-POST https://localhost:17778/SolarWinds/InformationService/v3/Json/BulkUpdate HTTP/1.1
+POST https://localhost:17774/SolarWinds/InformationService/v3/Json/BulkUpdate HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 Content-Type: application/json
 Content-Length: 314
@@ -225,10 +227,10 @@ Date: Fri, 03 Jul 2014 19:32:06 GMT
 ### BulkUpdate Request (Custom Properties)
 
 ```json
-POST https://localhost:17778/SolarWinds/InformationService/v3/Json/BulkUpdate HTTP/1.1
+POST https://localhost:17774/SolarWinds/InformationService/v3/Json/BulkUpdate HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 Content-Type: application/json
 Content-Length: 148
@@ -258,10 +260,10 @@ Date: Fri, 03 Jul 2014 19:32:06 GMT
 ### Delete Request
 
 ```text
-DELETE https://localhost:17778/SolarWinds/InformationService/v3/Json/swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=16 HTTP/1.1
+DELETE https://localhost:17774/SolarWinds/InformationService/v3/Json/swis://tdanner-dev.swdev.local/Orion/Orion.Pollers/PollerID=16 HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 ```
 
@@ -277,10 +279,10 @@ Date: Fri, 27 Jul 2012 19:37:33 GMT
 ### BulkDelete Request
 
 ```json
-POST https://localhost:17778/SolarWinds/InformationService/v3/Json/BulkDelete HTTP/1.1
+POST https://localhost:17774/SolarWinds/InformationService/v3/Json/BulkDelete HTTP/1.1
 Authorization: Basic YWRtaW46
 User-Agent: curl/7.20.0 (i386-pc-win32) libcurl/7.20.0 OpenSSL/0.9.8l zlib/1.2.3
-Host: localhost:17778
+Host: localhost:17774
 Accept: */*
 Content-Type: application/json
 Content-Length: 232
