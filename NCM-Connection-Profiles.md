@@ -101,6 +101,7 @@ $swis = Connect-Swis -Hostname $hostname -Username $username -Password $password
  
 $connectionProfile = ([xml]"
 <ConnectionProfile xmlns:i='http://www.w3.org/2001/XMLSchema-instance' xmlns='http://schemas.solarwinds.com/2007/08/informationservice/propertybag'>
+<ConnectionData xmlns:d2p1='http://schemas.solarwinds.com/2013/Ncm'><d2p1:EnableLevel></d2p1:EnableLevel><d2p1:EnablePassword></d2p1:EnablePassword><d2p1:Password></d2p1:Password><d2p1:SshPort>0</d2p1:SshPort><d2p1:TelnetPort>0</d2p1:TelnetPort><d2p1:Username></d2p1:Username></ConnectionData>
   <EnableLevel>enable</EnableLevel>
   <EnablePassword>somePassword</EnablePassword>
   <ExecuteScriptProtocol>SSH Auto</ExecuteScriptProtocol>
