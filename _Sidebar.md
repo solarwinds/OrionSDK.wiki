@@ -19,6 +19,7 @@
   * [[IPAM API]]
 * Server & Application Monitor 
   * [[SAM Application Monitoring Templates]]
+  * [SAM Appinsight Applications](https://github.com/solarwinds/OrionSDK/wiki/SAM-AppInsight-applications)
 * Log Analyzer
   * [Exporting log events](Exporting-Log-Manager-for-Orion-events)
 * [[Schema reference|http://solarwinds.github.io/OrionSDK/]]
