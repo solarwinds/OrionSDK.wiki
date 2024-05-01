@@ -9,6 +9,7 @@
 * [[Poller Types]]
 * Network Performance Monitor
   * [[NPM Universal Device Pollers]]
+  * [[How to assign specific poller to a node]]
 * NetFlow Traffic Analyzer
   * [[NTA 4.0 Entity Model]]
 * Network Configuration Manager
