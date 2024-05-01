@@ -34,7 +34,7 @@ To set new values for given parameters, the UPDATE action on ``Orion.Nodes`` ent
 
 ``Orion.Nodes.Uri`` is needed to specify the Node to change polling intervals for.
 	
-:red_circle: POST Query Request
+### :red_circle: POST Query Request
 
 ```
 https://{IP}:17774/SolarWinds/InformationService/v3/Json/{NodeUri}
@@ -61,7 +61,7 @@ Returns _Status 200 OK_ and updates data.
 
 CREATE action for ``Orion.NodeSettings`` is needed for adding the setting for a Node.
 
-:red_circle: POST Query Request
+### :red_circle: POST Query Request
 ```
 https://{IP}:17774/SolarWinds/InformationService/v3/Json/Create/Orion.NodeSettings
 ```
@@ -94,7 +94,7 @@ To check the current value of the global setting the GET Query Request can be us
 
 Provided example below gets the current and default value for setting with SettingID ``WLP_Settings_PollRogues``.
 
-:green_circle: GET Query Request
+### :green_circle: GET Query Request
 ```
 https://{IP}:17774/SolarWinds/InformationService/v3/Json/Query?query=SELECT+CurrentValue,+DefaultValue+FROM+Orion.Settings+WHERE+SettingID='WLP_Settings_PollRogues'
 ```
@@ -116,7 +116,7 @@ https://{IP}:17774/SolarWinds/InformationService/v3/Json/Query?query=SELECT+Curr
 ### How to update global setting?
 Provided example below updates the current value of global setting with given SettingID.
 
-:red_circle: POST Query Request
+### :red_circle: POST Query Request
 ```
 https://{IP}:17774/SolarWinds/InformationService/v3/Json/swis://{hostname}./Orion/Orion.Settings/SettingID="{SettingID}"
 ```
