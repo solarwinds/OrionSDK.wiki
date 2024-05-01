@@ -16,6 +16,11 @@ The **Orion SDK** is open source software that makes it easier for system admini
 * [[Poller Types]]
 * Network Performance Monitor
   * [[NPM Universal Device Pollers]]
+  * [[How to assign specific poller to a node]]
+  * [[How to distribute load between pollers]]
+  * [[How to set polling parameters on a Node]]
+  * [[How to specify interfaces, volumes, hw sensors, applications, components to be monitored on a Node]]
+  * [[How to specify (SNMP) OIDs to be monitored on a Node]]
 * Netflow Traffic Analyzer
   * [[NTA 4.0 Entity Model]]
 * Network Configuration Manager
