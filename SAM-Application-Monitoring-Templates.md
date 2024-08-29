@@ -38,7 +38,7 @@ To change the name of a template, you need Uniform Resource Identifier (URI) of 
     }
     Set-SwisObject $swis -Uri $uri -Properties $properties
 
-## How to assign a node to a given template.
+## How to assign a node to a given template
 The Orion SDK includes an `CreateApplication` verb on the `Orion.APM.Application` entity that you can use to assign a node to a template. To perform this operation you are supposed to know the `nodeId`, `applicationTemplateId` and `credentialSetId`.
  
 To get a `nodeId` by the IP address you can run:
