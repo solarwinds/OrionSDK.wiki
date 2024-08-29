@@ -38,6 +38,38 @@ To change the name of a template, you need Uniform Resource Identifier (URI) of 
     }
     Set-SwisObject $swis -Uri $uri -Properties $properties
 
+## How to assign a node to a given template.
+The Orion SDK includes an `CreateApplication` verb on the `Orion.APM.Application` entity that you can use to assign a node to a template. To perform this operation you are supposed to know the `nodeId`, `applicationTemplateId` and `credentialSetId`.
+ 
+To get a `nodeId` by the IP address you can run:
+
+    $ip = "10.140.127.221"
+    $nodeId = Get-SwisData $swis "SELECT NodeID FROM Orion.Nodes WHERE IP_Address=@ip" @{ ip = $ip }
+ 
+To get a `credentialSetId` by the Name, run the following command:
+
+    $credential = "MyCredential"
+    $credentialSetId = Get-SwisData $swis "SELECT ID FROM Orion.Credential WHERE CredentialOwner='APM' AND Name=@credential" @{ credential = $credential }
+ 
+**Note:**
+Credentials from the SAM credential library are expected to have `credentialSetId > 0`.
+But the `CreateApplication` method accepts the following special IDs for credentials as well:
+
+    <None>
+        $credentialSetId = 0
+ 
+    <Inherit Windows credential from node> (should be used only for WMI nodes)
+        $credentialSetId = -3
+ 
+    <Inherit credentials from template>
+        $credentialSetId = -4
+ 
+Finally, to assign a node to a template, invoke the following PowerShell code:
+
+    $applicationId = (Invoke-SwisVerb $swis "Orion.APM.Application" "CreateApplication" @($nodeId, $applicationTemplateId, $credentialSetId, "false")).InnerText
+
+The last parameter determines whether to skip duplicates or not, with "true" meaning duplicates will be skipped and "false" meaning they won't.
+
 ## How to delete an application monitoring template
 `DeleteTemplate` verb can be used to delete a template of a given ID, as shown in this example:
 
