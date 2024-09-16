@@ -1,6 +1,7 @@
 * [[About SWIS]]
 * [[Connecting to SWIS]]
 * [[SWQL Functions]]
+  * [[Possible issues]]
 * [[REST]]
 * [[PowerShell]]
   * [[PowerOrion - A Module for PowerShell]]
