@@ -33,7 +33,7 @@ SolarWinds Query Language supports a number of built-in functions that can be us
 * `DayOfYear(d)` - Returns the day of year of `d`. January 1 is 1, February 1 is 32, etc.
 * `Downsample(d, p)` - Rounds the supplied timestamp `d` to the defined time period `p`.  For example, a period of `'00:15:00'` would round to the nearest 15 minute time increment. Requires Orion 2018.3 or later.
 * `GetDate()` - Returns the current date in local time at the Orion server.
-* `GetUtcDate()` - Returns the current date and time in UTC.
+* `GetUtcDate()` - Returns the current date and time in UTC. Please note [possible issues](https://github.com/solarwinds/OrionSDK/wiki/Possible-issues#datetime-functions).
 * `Hour(d)` - Returns the hour part of `d` (in 24 hour format).
 * `HourDiff(a, b)` - Returns the number of hours (rounded to the nearest integer) that `b` is later than `a`.
 * `Millisecond(d)` - Returns the millisecond part of `d`.
