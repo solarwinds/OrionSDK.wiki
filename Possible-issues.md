@@ -18,7 +18,7 @@ WHERE [T1].[ServerType] = 'Primary'
 
 and then executed on the MSSQL server, SWIS retrieves this data and sends it to the SWQL studio (client). 
 
-All functions ADDMINUTE, ADDSECONDS etc. are converted to SQL function `DateAdd()` - [DATEADD (Transact-SQL) - SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/functions/dateadd-transact-sql?view=sql-server-ver16). By definition, this function doesn’t work with time zone offset at all, so it doesn’t know that we want the time zone to be UTC by `GetUtcDate()` and it counts as it is in the local time zone. MSSQL server returns data with offset in which time zone it is when `DateAdd()` is used. SWIS then serializes it and sends data to the client in format with the time zone of the MSSQL server:
+All functions `ADDMINUTE`, `ADDSECONDS` etc. are converted to SQL function `DateAdd()` - [DATEADD (Transact-SQL) - SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/functions/dateadd-transact-sql?view=sql-server-ver16). By definition, this function doesn’t work with time zone offset at all, so it doesn’t know that we want the time zone to be UTC by `GetUtcDate()` and it counts as it is in the local time zone. MSSQL server returns data with offset in which time zone it is when `DateAdd()` is used. SWIS then serializes it and sends data to the client in format with the time zone of the MSSQL server:
 
 ```
 <queryResult
