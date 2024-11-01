@@ -78,3 +78,7 @@ This corresponds to the **Orion (v3) Certificate** mode above.
 $host = 'localhost'
 $swis = Connect-Swis -Hostname $host -Certificate
 ```
+
+## Limitations
+
+Because of current limitation, LOCAL connection via AD group account or with `-Trusted` option is not allowed. You can either use certificate for connection or connect from remote machine.
