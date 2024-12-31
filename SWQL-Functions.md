@@ -68,6 +68,7 @@ Aggregate functions operate on a whole group of values at once. If a `GROUP BY` 
 * `ArrayContains(a, v)` - Returns true if array `a` contains value `v`.
 * `ArrayLength(a)` - Returns the number of elements in array `a`.
 * `ArrayValueAt(a, i)` - Returns the array element at position `i` in array `a`, counting from zero.
+* `SplitStringToArray(a)` - Splits string `a` on comma separators into an array of substrings.
 
 ## String Functions
 
