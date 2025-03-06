@@ -227,6 +227,52 @@ Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservationForGroup @("199.1
 Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservationForGroup @("199.10.1.1", "Hierarchy Group")
 ```  
 
+# Create new (Hierarchy) Group
+Available since 2025.1
+```csharp
+/// <summary>
+/// Create new Group
+/// </summary>
+/// <param name="groupName">Group name</param>
+/// <param name="comments">Comments</param>
+/// <param name="parentGroupId">Parent GroupId. If creating Hierarchy Group, pass $null</param>
+public void CreateGroup(string groupName, string comments, int? parentGroupId)
+```
+
+Creating Hierarchy Group example
+```powershell
+Invoke-SwisVerb $swis IPAM.GroupManagement CreateGroup @("New Hierarchy Group", "Example Comment", $null)
+```
+
+Creating Group example
+```powershell
+Invoke-SwisVerb $swis IPAM.GroupManagement CreateGroup @("New Group", "Example comment", 0)
+```
+
+# Get (Hierarchy) Groups by name
+Available since 2025.1
+
+```csharp
+/// <summary>
+/// Get all Groups (including Hierarchy Groups) with given name
+/// </summary>
+/// <param name="groupName">Group name</param>
+/// <returns>
+/// List of (Hierarchy) Groups, where Group is type like:
+/// {
+///     int GroupId;
+///     int ParentId;
+/// }
+/// in case when ParentId=-1, the group is a Hierarchy Group
+/// </returns>
+public List<GetGroupNodeDto> GetGroupsByName(string groupName)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.GroupManagement GetGroupsByName @("Example group")
+```
+
+
 # Create new subnet
 
 ```csharp
@@ -262,6 +308,23 @@ Sample
 
 ```powershell
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGroup @("10.10.1.0", "21", "Hierarchy Group")
+```
+
+# Create new subnet under specific Supernet, Group or Hierarchy Group
+Available since 2025.1
+
+```csharp
+/// <summary>
+/// Create new Subnet under specific Supernet, Group or Hierarchy Group
+/// </summary>
+/// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.0"</param>
+/// <param name="rawCidr">Subnet CIDR</param>
+/// <param name="parentGroupId">Parent node's GroupId</param>
+public void CreateSubnetForGivenParentNode(string subnetAddress, string rawCidr, int parentGroupId)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGivenParentNode("10.10.1.0", "21", 0)
 ```
 
 # Create new IPv6 subnet
@@ -306,7 +369,47 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6SubnetForGroup @("2001:10:100","Test","false"," 2001:10:100:112::","48", "Hierarchy Group")
 ```
- 
+
+# Create Supernet under specific group
+Available since 2025.1
+```csharp
+/// <summary>
+/// Create new Supernet under specific group
+/// </summary>
+/// <param name="supernetName">Supernet name</param>
+/// <param name="address">Supernet IP address"</param>
+/// <param name="cidr">Supernet CIDR</param>
+/// <param name="description">Description e.g. department, region, sub allocation notes</param>
+/// <param name="parentGroupId">Parent GroupId</param>
+public void CreateSupernet(string supernetName, string address, int cidr, string description, int parentGroupId)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.SupernetManagement CreateSupernet @("Example Supernet", "7.7.7.0", 29, "Example Description", 0)
+```
+
+# Get all Supernets by name
+Available since 2025.1
+
+```csharp
+/// <summary>
+/// Get all Supernets with given name
+/// </summary>
+/// <param name="supernetName">Supernet name</param>
+/// <returns>
+/// List of Supernets, where Supernet is type like:
+/// {
+///     int GroupId;
+///     int ParentId;
+/// }
+/// </returns>
+public List<GetGroupNodeDto> GetSupernetsByName(string supernetName)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.SupernetManagement GetSupernetsByName("Example Supernet")
+```
+
 # Add DNS 'AAAA' record for IP address
 
 ```csharp
