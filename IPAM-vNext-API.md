@@ -409,6 +409,37 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.SupernetManagement GetSupernetsByName("Example Supernet")
 ```
+# Get all group nodes by name
+
+```csharp
+/// <summary>
+/// Get all group nodes with given name
+/// </summary>
+/// <param name="groupNodeName">Group Node name</param>
+/// <returns>
+/// List of GetGroupNodeDto, where GetGroupNodeDto is type like:
+/// {
+///     int GroupId;
+///     int ParentId;
+///     int GroupType;
+/// }
+/// </returns>
+public List<GetGroupNodeDto> GetAllGroupNodesByName(string groupNodeName)
+```
+Group type can be one of the following values:
+```
+GroupNodeType =
+{
+    Hierarchy Group = 1,
+    Group = 2,
+    Supernet = 4,
+    Subnet = 8,
+    Global Prefix = 128,
+    IPv6 Site = 256,
+    IPv6 Subnet = 512
+}
+```
+
 
 # Add DNS 'AAAA' record for IP address
 
