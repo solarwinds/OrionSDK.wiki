@@ -227,6 +227,52 @@ Invoke-SwisVerb $swis IPAM.SubnetManagement FinishIpReservationForGroup @("199.1
 Invoke-SwisVerb $swis IPAM.SubnetManagement CancelIpReservationForGroup @("199.10.1.1", "Hierarchy Group")
 ```  
 
+# Create new (Hierarchy) Group
+Available since 2025.1
+```csharp
+/// <summary>
+/// Create new Group
+/// </summary>
+/// <param name="groupName">Group name</param>
+/// <param name="comments">Comments</param>
+/// <param name="parentGroupId">Parent GroupId. If creating Hierarchy Group, pass $null</param>
+public void CreateGroup(string groupName, string comments, int? parentGroupId)
+```
+
+Creating Hierarchy Group example
+```powershell
+Invoke-SwisVerb $swis IPAM.GroupManagement CreateGroup @("New Hierarchy Group", "Example Comment", $null)
+```
+
+Creating Group example
+```powershell
+Invoke-SwisVerb $swis IPAM.GroupManagement CreateGroup @("New Group", "Example comment", 0)
+```
+
+# Get (Hierarchy) Groups by name
+Available since 2025.1
+
+```csharp
+/// <summary>
+/// Get all Groups (including Hierarchy Groups) with given name
+/// </summary>
+/// <param name="groupName">Group name</param>
+/// <returns>
+/// List of (Hierarchy) Groups, where Group is type like:
+/// {
+///     int GroupId;
+///     int ParentId;
+/// }
+/// in case when ParentId=-1, the group is a Hierarchy Group
+/// </returns>
+public List<GetGroupNodeDto> GetGroupsByName(string groupName)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.GroupManagement GetGroupsByName @("Example group")
+```
+
+
 # Create new subnet
 
 ```csharp
@@ -262,6 +308,23 @@ Sample
 
 ```powershell
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGroup @("10.10.1.0", "21", "Hierarchy Group")
+```
+
+# Create new subnet under specific Supernet, Group or Hierarchy Group
+Available since 2025.1
+
+```csharp
+/// <summary>
+/// Create new Subnet under specific Supernet, Group or Hierarchy Group
+/// </summary>
+/// <param name="subnetAddress">Subnet IpAddress. Like "199.10.1.0"</param>
+/// <param name="rawCidr">Subnet CIDR</param>
+/// <param name="parentGroupId">Parent node's GroupId</param>
+public void CreateSubnetForGivenParentNode(string subnetAddress, string rawCidr, int parentGroupId)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGivenParentNode("10.10.1.0", "21", 0)
 ```
 
 # Create new IPv6 subnet
@@ -306,7 +369,47 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.SubnetManagement CreateIPv6SubnetForGroup @("2001:10:100","Test","false"," 2001:10:100:112::","48", "Hierarchy Group")
 ```
- 
+
+# Create Supernet under specific group
+Available since 2025.1
+```csharp
+/// <summary>
+/// Create new Supernet under specific group
+/// </summary>
+/// <param name="supernetName">Supernet name</param>
+/// <param name="address">Supernet IP address"</param>
+/// <param name="cidr">Supernet CIDR</param>
+/// <param name="description">Description e.g. department, region, sub allocation notes</param>
+/// <param name="parentGroupId">Parent GroupId</param>
+public void CreateSupernet(string supernetName, string address, int cidr, string description, int parentGroupId)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.SupernetManagement CreateSupernet @("Example Supernet", "7.7.7.0", 29, "Example Description", 0)
+```
+
+# Get all Supernets by name
+Available since 2025.1
+
+```csharp
+/// <summary>
+/// Get all Supernets with given name
+/// </summary>
+/// <param name="supernetName">Supernet name</param>
+/// <returns>
+/// List of Supernets, where Supernet is type like:
+/// {
+///     int GroupId;
+///     int ParentId;
+/// }
+/// </returns>
+public List<GetGroupNodeDto> GetSupernetsByName(string supernetName)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.SupernetManagement GetSupernetsByName("Example Supernet")
+```
+
 # Add DNS 'AAAA' record for IP address
 
 ```csharp
@@ -500,7 +603,108 @@ Sample
 ```powershell
 Invoke-SwisVerb $swis IPAM.IPAddressManagement AddPtrToDnsARecord @("EEEwithPTR", "10.11.78.28", "10.199.7.82", "TestZone")
 ```
+
+# Delete DHCP server
  
+```csharp
+/// <summary>
+/// Remove DHCP server
+/// </summary>
+/// <param name="groupId">Server group id</param>
+/// <param name="removeScopesFromServer">Whether the scopes should be removed from the DHCP server</param>
+/// <param name="removeCorrespondingSubnets">Whether the corresponding subnets should be removed from the IPAM</param>
+/// <returns>Operation result: "Operation was successful" or "Operation failed"</returns>
+public string DeleteDhcpServer(int groupId, bool removeCorrespondingSubnets = false, bool removeScopesFromServer = false)
+```
+ 
+Sample
+ 
+```powershell
+Invoke-SwisVerb $swis IPAM.DhcpDnsManagement DeleteDhcpServer@(100, 1, 1)
+```
+
+# Delete DNS server
+ 
+```csharp
+/// <summary>
+/// Remove DNS server
+/// </summary>
+/// <param name="groupId">Server group id</param>
+/// <param name="removeZonesFromServer">Whether the zones should be removed from the DNS server</param>
+/// <returns>Operation result: "Operation was successful" or "Operation failed"</returns>
+public string DeleteDnsServer(int groupId, bool removeZonesFromServer = false)
+```
+ 
+Sample
+ 
+```powershell
+Invoke-SwisVerb $swis IPAM.DhcpDnsManagement DeleteDnsServer@(100, 1)
+```
+
+# Add DHCP server
+ 
+```csharp
+/// <summary>
+/// Add DHCP server
+/// </summary>
+/// <param name="nodeId">Node Id</param>
+/// <param name="newHierarchyGroupName">New hierarchy group name. If not creating a new group pass null</param>
+/// <param name="newCredentialName">New Credential name. If not creating new credentials pass null</param>
+/// <param name="newCredentialUserName">New credential user name. If not creating new credentials pass null</param>
+/// <param name="newCredentialPassword">New credential password. If not creating new credentials pass null</param>
+/// <param name="newCredentialProtocol">New credential protocol. Telnet = 0, SSH = 1. If not creating new credentials pass null. Default value is SSH (1)</param>
+/// <param name="newCredentialClientPort">New credential port. If not creating new credentials pass null. Default value is 22</param>
+/// <param name="newCredentialEnableLevel">New credential enable level property. No enable login = -2, enable = -1, enable 0 = 0 ... . If not creating new credentials pass null. Default value is -2 (No enable login)</param>
+/// <param name="newCredentialEnablePassword">New credential enable password property. If not creating new credentials pass null</param>
+/// <param name="credentialId">Credential Id. For new credentials, pass null. For inherit credentials pass -1 (by default)</param>
+/// <param name="clusterId">Cluster Id. If creating new hierarchy group pass null. Default value is 0 (IP Networks)</param>
+/// <param name="scopesScanInterval">Scopes scan interval in minutes. Default value is 240 minutes</param>
+/// <param name="scanInterval">Scan interval in minutes. Default value is 240 minutes</param>
+/// <param name="serverType">Type of the DHCP server. Unknown = 0, Windows = 1, CISCO = 2, ASA = 3, ISC = 4, Infoblox = 5. Default value is Windows (1)</param>
+/// <param name="autoAddNewScopes">Is the automatic addition of the new scopes enabled. Default value is true</param>
+/// <param name="enableSubnetScanning">Is subnet scanning enabled. Default value is true</param>
+/// <returns>Operation result: "Operation was successful" or "Operation failed"</returns>
+public string AddDhcpServer(int nodeId, string newHierarchyGroupName, string newCredentialName, string newCredentialUserName,
+string newCredentialPassword, string newCredentialEnablePassword, int? newCredentialProtocol = 1, int? newCredentialClientPort = 22,
+int? newCredentialEnableLevel = -2, int? credentialId = -1, int? clusterId = 0, double scopesScanInterval = 240,
+double scanInterval = 240, int serverType = 1, bool autoAddNewScopes = true, bool enableSubnetScanning = true)
+```
+ 
+Sample
+ 
+```powershell
+Invoke-SwisVerb $swis IPAM.DhcpDnsManagement AddDhcpServer @(1, "newHierarchyGroupName", "newCredentialName", "username", "password", $null, $null, $null, $null, $null, $null, 240, 240, 1, 1, 1)
+```
+ 
+# Add DNS server
+ 
+```csharp
+/// <summary>
+/// Add DNS server
+/// </summary>
+/// <param name="nodeId">Node Id</param>
+/// <param name="newCredentialName">New Credential name. If not creating new credentials pass null</param>
+/// <param name="newCredentialUserName">New credential user name. If not creating new credentials pass null</param>
+/// <param name="newCredentialPassword">New credential password. If not creating new credentials pass null</param>
+/// <param name="newCredentialProtocol">New credential protocol. Telnet = 0, SSH = 1. If not creating new credentials pass null. Default value is SSH (1)</param>
+/// <param name="newCredentialClientPort">New credential port. If not creating new credentials pass null. Default value is 22</param>
+/// <param name="credentialId">Existing credential Id. For new credentials, pass null. For inherit credentials pass -1 (by default)</param>
+/// <param name="enableScanning">Is scanning enabled. Default value is true</param>
+/// <param name="incrementalZoneTransfer">Is incremental zone transfer enabled. Default value is true</param>
+/// <param name="scanInterval">Scan interval in minutes. Default value is 240 minutes</param>
+/// <param name="serverType">Type of the DNS server. Unknown = 0, Windows = 1, Bind = 2, Infoblox = 3. Default value is Windows (1)</param>
+/// <returns>Operation result: "Operation was successful" or "Operation failed"</returns>
+public string AddDnsServer(int nodeId, string newCredentialName, string newCredentialUserName, string newCredentialPassword,
+int? newCredentialProtocol = 1, int? newCredentialClientPort = 22, int? credentialId = -1, bool enableScanning = true,
+bool incrementalZoneTransfer = true, double scanInterval = 240, int serverType = 1)
+```
+ 
+Sample
+ 
+```powershell
+Invoke-SwisVerb $swis IPAM.DhcpDnsManagement AddDnsServer @(1, "newCredentialName", "username", "password", $null, $null, $null, 1, 1, 240, 1)
+```
+
 # Create IP Address reservation on DHCP server
 
 ```csharp
@@ -731,4 +935,3 @@ Sample
 Set-SwisObject $swis -Uri 'swis://localhost/Orion/IPAM.GroupNodeDisplayCustomProperties/GroupId=285/CustomProperties' -Properties @ { Custom_1 = 'test1'  }
 
 ```
-
