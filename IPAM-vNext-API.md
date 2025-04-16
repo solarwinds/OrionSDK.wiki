@@ -439,7 +439,10 @@ GroupNodeType =
     IPv6 Subnet = 512
 }
 ```
-
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.GroupManagement GetAllGroupNodesByName("Group Node Name")
+```
 
 # Add DNS 'AAAA' record for IP address
 
