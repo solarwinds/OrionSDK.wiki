@@ -411,6 +411,8 @@ Invoke-SwisVerb $swis IPAM.SupernetManagement GetSupernetsByName("Example Supern
 ```
 # Get all group nodes by name
 
+Available since 2025.2
+
 ```csharp
 /// <summary>
 /// Get all group nodes with given name
