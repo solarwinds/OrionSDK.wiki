@@ -262,6 +262,12 @@ Available since 2025.1
 /// {
 ///     int GroupId;
 ///     int ParentId;
+/// Following properties are available since 2025.4:
+///     string Address;
+///     int CIDR;
+///     string Description;
+///     string VLAN;
+///     string Location;
 /// }
 /// in case when ParentId=-1, the group is a Hierarchy Group
 /// </returns>
@@ -324,7 +330,7 @@ public void CreateSubnetForGivenParentNode(string subnetAddress, string rawCidr,
 ```
 Sample
 ```powershell
-Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGivenParentNode("10.10.1.0", "21", 0)
+Invoke-SwisVerb $swis IPAM.SubnetManagement CreateSubnetForGivenParentNode @("10.10.1.0", "21", 0)
 ```
 
 # Create new IPv6 subnet
@@ -401,13 +407,36 @@ Available since 2025.1
 /// {
 ///     int GroupId;
 ///     int ParentId;
+/// Following properties are available since 2025.4:
+///     string Address;
+///     int CIDR;
+///     string Description;
+///     string VLAN;
+///     string Location;
 /// }
 /// </returns>
 public List<GetGroupNodeDto> GetSupernetsByName(string supernetName)
 ```
 Sample
 ```powershell
-Invoke-SwisVerb $swis IPAM.SupernetManagement GetSupernetsByName("Example Supernet")
+Invoke-SwisVerb $swis IPAM.SupernetManagement GetSupernetsByName @("Example Supernet")
+```
+# Edit supernet
+Available since 2025.4
+
+```csharp
+/// <summary>
+/// Edit Supernet
+/// </summary>
+/// <param name="id">Supernet GroupId</param>
+/// <param name="name">Supernet name</param>
+/// <param name="cidr">CIDR</param>
+/// <param name="description">Description</param>
+public void EditSupernet(int id, string name, int cidr, string description)
+```
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.SupernetManagement EditSupernet @(1, "Supernet name", 24, "Example description")
 ```
 # Get all group nodes by name
 
@@ -424,6 +453,12 @@ Available since 2025.2
 ///     int GroupId;
 ///     int ParentId;
 ///     int GroupType;
+/// Following properties are available since 2025.4:
+///     string Address;
+///     int CIDR;
+///     string Description;
+///     string VLAN;
+///     string Location;
 /// }
 /// </returns>
 public List<GetGroupNodeDto> GetAllGroupNodesByName(string groupNodeName)
@@ -443,7 +478,23 @@ GroupNodeType =
 ```
 Sample
 ```powershell
-Invoke-SwisVerb $swis IPAM.GroupManagement GetAllGroupNodesByName("Group Node Name")
+Invoke-SwisVerb $swis IPAM.GroupManagement GetAllGroupNodesByName @("Group Node Name")
+```
+# Remove group (including children)
+
+Available since 2025.4
+
+```csharp
+/// <summary>
+/// Remove group (including children)
+/// </summary>
+/// <param name="groupId">Group ID</param>
+public void RemoveGroup(int groupId)
+```
+
+Sample
+```powershell
+Invoke-SwisVerb $swis IPAM.GroupManagement RemoveGroup @(100)
 ```
 
 # Add DNS 'AAAA' record for IP address
