@@ -12,6 +12,7 @@ The **Orion SDK** is open source software that makes it easier for system admini
 * [[PowerShell]] - How to access SWIS from Windows PowerShell
   * [[PowerOrion - A Module for PowerShell]]
 * [[Alerts]] - How to get information about active alerts and alert configurations, acknowledge, add notes, import/export configuration
+* [[Groups]]
 * [[Creating custom properties]]
 * [[Poller Types]]
 * Network Performance Monitor
