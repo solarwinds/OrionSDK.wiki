@@ -6,6 +6,7 @@
 * [[PowerShell]]
   * [[PowerOrion - A Module for PowerShell]]
 * [[Alerts]]
+* [[Groups]]
 * [[Creating custom properties]]
 * [[Poller Types]]
 * Network Performance Monitor
